@@ -7,6 +7,12 @@ Kyklop is a native iOS app with a clean, modern interface for controlling robot 
 - **Options:** robot options, quirks, map editor, consumables, and updates
 - **Design:** clean, modern interface following Apple's Human Interface Guidelines
 
+## Try the Beta
+
+[![Join the beta on TestFlight](https://img.shields.io/badge/TestFlight-Join_the_beta-0D96F6?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/jxUxyaeY)
+
+Kyklop for iPhone is available as a public beta. Install Apple's [TestFlight](https://apps.apple.com/app/testflight/id899247664) app, then open the [invitation link](https://testflight.apple.com/join/jxUxyaeY) on your iPhone.
+
 Kyklop is also available for Android: [kyklop-android](https://github.com/scriptor-ger/kyklop-android).
 
 More details are in [`PRODUCT_CONCEPT.md`](PRODUCT_CONCEPT.md) and [`PRODUCT_ARCHITECTURE.md`](PRODUCT_ARCHITECTURE.md).
