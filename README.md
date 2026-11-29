@@ -1,6 +1,6 @@
 # Kyklop
 
-Kyklop is a native iOS app for controlling robot vacuums running [Valetudo](https://valetudo.cloud). The app works exclusively on your local home network – no account, no cloud, no tracking.
+Kyklop is a native iOS app with a clean, modern interface for controlling robot vacuums running [Valetudo](https://valetudo.cloud). The app works exclusively on your local home network – no account, no cloud, no tracking.
 
 - **Cleaning:** status, cleaning options, room, zone, and target selection on the map
 - **Routines:** Valetudo timers, startable immediately or on a schedule
