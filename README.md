@@ -5,19 +5,7 @@ Kyklop is a native iOS app with a clean, modern interface for controlling robot 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/1-light-dark-dark.png">
-    <img src="docs/screenshots/1-light-dark-light.png" alt="Cleaning tab in light and dark mode" width="300">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/2-map-dark.png">
-    <img src="docs/screenshots/2-map-light.png" alt="Modern map with rooms, zones and targets" width="144">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/3-routines-dark.png">
-    <img src="docs/screenshots/3-routines-light.png" alt="Routines with schedules" width="144">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/4-options-dark.png">
-    <img src="docs/screenshots/4-options-light.png" alt="Robot options and favorites" width="144">
+    <img src="docs/screenshots/1-light-dark-light.png" alt="Cleaning tab in light and dark mode" width="400">
   </picture>
 </p>
 
@@ -31,6 +19,23 @@ Kyklop is a native iOS app with a clean, modern interface for controlling robot 
 [![Join the beta on TestFlight](https://img.shields.io/badge/TestFlight-Join_the_beta-0D96F6?style=for-the-badge&logo=apple&logoColor=white)](https://testflight.apple.com/join/jxUxyaeY)
 
 Kyklop for iPhone is available as a public beta. Install Apple's [TestFlight](https://apps.apple.com/app/testflight/id899247664) app, then open the [invitation link](https://testflight.apple.com/join/jxUxyaeY) on your iPhone.
+
+## Screenshots
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/2-map-dark.png">
+    <img src="docs/screenshots/2-map-light.png" alt="Modern map with rooms, zones and targets" width="200">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/3-routines-dark.png">
+    <img src="docs/screenshots/3-routines-light.png" alt="Routines with schedules" width="200">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/4-options-dark.png">
+    <img src="docs/screenshots/4-options-light.png" alt="Robot options and favorites" width="200">
+  </picture>
+</p>
 
 Kyklop is also available for Android: [kyklop-android](https://github.com/scriptor-ger/kyklop-android).
 
