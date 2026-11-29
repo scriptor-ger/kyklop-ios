@@ -5,6 +5,9 @@ Kyklop is a native iOS app for controlling robot vacuums running [Valetudo](http
 - **Cleaning:** status, cleaning options, room, zone, and target selection on the map
 - **Routines:** Valetudo timers, startable immediately or on a schedule
 - **Options:** robot options, quirks, map editor, consumables, and updates
+- **Design:** clean, modern interface following Apple's Human Interface Guidelines
+
+Kyklop is also available for Android: [kyklop-android](https://github.com/scriptor-ger/kyklop-android).
 
 More details are in [`PRODUCT_CONCEPT.md`](PRODUCT_CONCEPT.md) and [`PRODUCT_ARCHITECTURE.md`](PRODUCT_ARCHITECTURE.md).
 
