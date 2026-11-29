@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Xcode user data
+xcuserdata/
+*.xcuserstate
+
+# Build output
+build/
+DerivedData/
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Xcode workspace user settings
+*.xcworkspace/xcuserdata/
+
+# Environment / secrets
+.env
+.env.*
+
+# Personal build settings (team, bundle ID)
+Config/Local.xcconfig
+
+# Rules for AI coding assistants are kept outside the repository
+AGENTS.md

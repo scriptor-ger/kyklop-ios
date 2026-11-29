@@ -1,0 +1,20 @@
+// Shared build settings of the app target.
+//
+// Personal values (team and bundle ID) belong in Config/Local.xcconfig, not here.
+// That file is ignored by Git; see Config/Local.xcconfig.example for a template.
+
+DEVELOPMENT_TEAM =
+PRODUCT_BUNDLE_IDENTIFIER = com.example.kyklop
+
+// Provider details for the legal notice. Real values also only go in Local.xcconfig.
+KYKLOP_LEGAL_NAME = [First and Last Name]
+KYKLOP_LEGAL_ADDRESS_LINE_1 = [Street and Number]
+KYKLOP_LEGAL_ADDRESS_LINE_2 = [Postal Code and City]
+KYKLOP_LEGAL_ADDRESS_LINE_3 = [Country]
+// Optional, e.g. for a c/o address; empty hides the line.
+KYKLOP_LEGAL_ADDRESS_LINE_4 =
+KYKLOP_LEGAL_EMAIL = [Email Address]
+// Optional; empty hides the line in the legal notice.
+KYKLOP_LEGAL_PHONE =
+
+#include? "Local.xcconfig"

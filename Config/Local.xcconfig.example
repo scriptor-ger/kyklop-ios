@@ -1,0 +1,21 @@
+// Template for personal build settings.
+// Copied to Config/Local.xcconfig and filled with personal values.
+
+// Team ID from https://developer.apple.com/account (Membership) or
+// Xcode › Settings › Accounts.
+DEVELOPMENT_TEAM = ABCDE12345
+
+// A bundle ID owned by the developer, e.g. based on a domain in reverse notation.
+PRODUCT_BUNDLE_IDENTIFIER = com.example.kyklop
+
+// Provider details for the legal notice. Values must not contain "//" or "$", as both
+// have a special meaning in xcconfig files.
+KYKLOP_LEGAL_NAME = Jane Doe
+KYKLOP_LEGAL_ADDRESS_LINE_1 = Example Street 1
+KYKLOP_LEGAL_ADDRESS_LINE_2 = 12345 Example City
+KYKLOP_LEGAL_ADDRESS_LINE_3 = Germany
+// Optional, e.g. for a c/o address; empty address lines are hidden.
+KYKLOP_LEGAL_ADDRESS_LINE_4 =
+KYKLOP_LEGAL_EMAIL = contact@example.com
+// Optional; an empty value hides the line.
+KYKLOP_LEGAL_PHONE = +49 (0)123 4567890

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KyklopLegalAddressLine1</key>
+	<string>$(KYKLOP_LEGAL_ADDRESS_LINE_1)</string>
+	<key>KyklopLegalAddressLine2</key>
+	<string>$(KYKLOP_LEGAL_ADDRESS_LINE_2)</string>
+	<key>KyklopLegalAddressLine3</key>
+	<string>$(KYKLOP_LEGAL_ADDRESS_LINE_3)</string>
+	<key>KyklopLegalAddressLine4</key>
+	<string>$(KYKLOP_LEGAL_ADDRESS_LINE_4)</string>
+	<key>KyklopLegalEmail</key>
+	<string>$(KYKLOP_LEGAL_EMAIL)</string>
+	<key>KyklopLegalName</key>
+	<string>$(KYKLOP_LEGAL_NAME)</string>
+	<key>KyklopLegalPhone</key>
+	<string>$(KYKLOP_LEGAL_PHONE)</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_valetudo._tcp</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,32 @@
+# Kyklop
+
+Kyklop is a native iOS app for controlling robot vacuums running [Valetudo](https://valetudo.cloud). The app works exclusively on your local home network – no account, no cloud, no tracking.
+
+- **Cleaning:** status, cleaning options, room, zone, and target selection on the map
+- **Routines:** Valetudo timers, startable immediately or on a schedule
+- **Options:** robot options, quirks, map editor, consumables, and updates
+
+More details are in [`PRODUCT_CONCEPT.md`](PRODUCT_CONCEPT.md) and [`PRODUCT_ARCHITECTURE.md`](PRODUCT_ARCHITECTURE.md).
+
+## Requirements
+
+- iPhone with a current version of iOS
+- Robot vacuum running Valetudo on the same network
+
+## Building
+
+1. Copy `Config/Local.xcconfig.example` to `Config/Local.xcconfig`.
+2. Enter your own team ID (`DEVELOPMENT_TEAM`) and your own bundle ID (`PRODUCT_BUNDLE_IDENTIFIER`) there. The file is ignored by Git.
+3. Open `kyklop.xcodeproj` in Xcode and build.
+
+Please change the team and bundle ID only in `Local.xcconfig`, not under "Signing & Capabilities" – otherwise Xcode would write them back into the project file. Without `Local.xcconfig` the app builds for the simulator; a real device requires a team.
+
+## License
+
+Copyright 2026 Moritz Clauß
+
+The source code is licensed under the [Apache License 2.0](LICENSE).
+
+The name "Kyklop" is not covered by this license (see section 6 of the license). The symbol in the app icon comes from [Energy Icons](https://github.com/Sam-r-passmore/energy-icons) and is licensed under the MIT License. The texts of the quirks come from [Valetudo](https://github.com/Hypfer/Valetudo) (Apache License 2.0). Details in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+Kyklop is an independent project and is not affiliated with the Valetudo project.
