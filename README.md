@@ -5,19 +5,19 @@ Kyklop is a native iOS app with a clean, modern interface for controlling robot 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/1-light-dark-dark.png">
-    <img src="docs/screenshots/1-light-dark-light.png" alt="Cleaning tab in light and dark mode" width="416">
+    <img src="docs/screenshots/1-light-dark-light.png" alt="Cleaning tab in light and dark mode" width="300">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/2-map-dark.png">
-    <img src="docs/screenshots/2-map-light.png" alt="Area screen with room selection on the map" width="200">
+    <img src="docs/screenshots/2-map-light.png" alt="Modern map with rooms, zones and targets" width="144">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/3-routines-dark.png">
-    <img src="docs/screenshots/3-routines-light.png" alt="Routines with schedules" width="200">
+    <img src="docs/screenshots/3-routines-light.png" alt="Routines with schedules" width="144">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/4-options-dark.png">
-    <img src="docs/screenshots/4-options-light.png" alt="Robot options and favorites" width="200">
+    <img src="docs/screenshots/4-options-light.png" alt="Robot options and favorites" width="144">
   </picture>
 </p>
 
