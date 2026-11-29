@@ -2,6 +2,25 @@
 
 Kyklop is a native iOS app with a clean, modern interface for controlling robot vacuums running [Valetudo](https://valetudo.cloud). The app works exclusively on your local home network – no account, no cloud, no tracking.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/1-light-dark-dark.png">
+    <img src="docs/screenshots/1-light-dark-light.png" alt="Cleaning tab in light and dark mode" width="416">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/2-map-dark.png">
+    <img src="docs/screenshots/2-map-light.png" alt="Area screen with room selection on the map" width="200">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/3-routines-dark.png">
+    <img src="docs/screenshots/3-routines-light.png" alt="Routines with schedules" width="200">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/4-options-dark.png">
+    <img src="docs/screenshots/4-options-light.png" alt="Robot options and favorites" width="200">
+  </picture>
+</p>
+
 - **Cleaning:** status, cleaning options, room, zone, and target selection on the map
 - **Routines:** Valetudo timers, startable immediately or on a schedule
 - **Options:** robot options, quirks, map editor, consumables, and updates
