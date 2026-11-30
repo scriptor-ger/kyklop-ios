@@ -54,6 +54,12 @@ More details are in [`PRODUCT_CONCEPT.md`](PRODUCT_CONCEPT.md) and [`PRODUCT_ARC
 
 Please change the team and bundle ID only in `Local.xcconfig`, not under "Signing & Capabilities" – otherwise Xcode would write them back into the project file. Without `Local.xcconfig` the app builds for the simulator; a real device requires a team.
 
+## Security
+
+Please do not report security vulnerabilities in public issues. Use GitHub's
+[private vulnerability reporting](https://github.com/scriptor-ger/kyklop-ios/security/advisories/new)
+instead; details are in [`SECURITY.md`](SECURITY.md).
+
 ## License
 
 Copyright 2026 Moritz Clauß
