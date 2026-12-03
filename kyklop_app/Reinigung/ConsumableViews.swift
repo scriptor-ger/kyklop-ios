@@ -296,7 +296,6 @@ private func highestWarning(
 /// Robot details opened from the status card: dock actions, components and consumables.
 struct RobotOverviewView: View {
     @Bindable var connection: RobotConnection
-    @State private var showsManualControl = false
 
     private var hasStationComponents: Bool {
         !(connection.snapshot?.dockComponents.isEmpty ?? true)
@@ -338,17 +337,12 @@ struct RobotOverviewView: View {
                 }
             }
 
-            if connection.isConnected, manualControlKind != nil {
-                manualControlSection
+            if connection.isConnected, let manualControlKind {
+                manualControlSection(kind: manualControlKind)
             }
 
             if connection.isConnected, supportsConsumables || hasStationComponents {
                 maintenanceSection
-            }
-        }
-        .fullScreenCover(isPresented: $showsManualControl) {
-            if let manualControlKind {
-                ManualControlView(connection: connection, kind: manualControlKind)
             }
         }
         .navigationTitle(connection.robotTitle)
@@ -363,23 +357,18 @@ struct RobotOverviewView: View {
         }
     }
 
-    /// Opens the control as a full-screen cover; not available while the robot is busy.
-    private var manualControlSection: some View {
+    /// Opens the control screen; not available while the robot is busy.
+    private func manualControlSection(kind: ManualControlSession.Kind) -> some View {
         Section {
-            Button {
-                showsManualControl = true
+            NavigationLink {
+                ManualControlView(connection: connection, kind: kind)
             } label: {
                 OptionRow(
                     title: String(localized: "manualControl.title", defaultValue: "Manual Control"),
                     systemImage: "dpad"
                 ) {
-                    Image(systemName: "chevron.forward")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
-                        .accessibilityHidden(true)
+                    EmptyView()
                 }
-                .foregroundStyle(.primary)
-                .contentShape(Rectangle())
             }
             .disabled(connection.isRobotOperationActive)
         } header: {

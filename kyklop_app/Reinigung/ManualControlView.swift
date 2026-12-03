@@ -2,16 +2,17 @@
 
 import SwiftUI
 
-/// Drives the robot by hand. Shown as a full-screen cover so neither a swipe gesture nor a
-/// tab change can leave it while the robot moves. Manual control is enabled on opening and
-/// stopped and disabled on closing or when the app moves to the background.
+/// Drives the robot by hand. Manual control is only enabled once the user confirms it, and
+/// stopped and disabled when the screen is left (back, tab change) or the app moves to the
+/// background; afterwards it has to be confirmed again.
 struct ManualControlView: View {
     @Bindable var connection: RobotConnection
     @State private var session: ManualControlSession
     @State private var store: ValetudoMapStore
+    /// Whether the user has started manual control since the screen last appeared.
+    @State private var isConfirmed = false
     /// Size of the whole screen; decides between portrait and landscape layout.
     @State private var containerSize: CGSize = .zero
-    @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
 
@@ -24,57 +25,41 @@ struct ManualControlView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            let layout = isLandscape
-                ? AnyLayout(HStackLayout(spacing: 0))
-                : AnyLayout(VStackLayout(spacing: 0))
-            layout {
-                mapArea
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                Divider()
-                controlArea
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-            .onGeometryChange(for: CGSize.self) { proxy in
-                proxy.size
-            } action: { size in
-                containerSize = size
-            }
-            .navigationTitle(String(localized: "manualControl.title", defaultValue: "Manual Control"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(role: .close) {
-                        close()
-                    }
-                }
-            }
+        let layout = isLandscape
+            ? AnyLayout(HStackLayout(spacing: 0))
+            : AnyLayout(VStackLayout(spacing: 0))
+        layout {
+            mapArea
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            Divider()
+            controlArea
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .task { await session.start() }
+        .onGeometryChange(for: CGSize.self) { proxy in
+            proxy.size
+        } action: { size in
+            containerSize = size
+        }
+        .navigationTitle(String(localized: "manualControl.title", defaultValue: "Manual Control"))
+        .navigationBarTitleDisplayMode(.inline)
         .task { await store.start() }
         .onChange(of: scenePhase) { _, phase in
             // Inactive is skipped: it also occurs briefly, e.g. for Control Center.
-            switch phase {
-            case .active: Task { await session.start() }
-            case .background: Task { await session.end() }
-            default: break
+            if phase == .background {
+                isConfirmed = false
+                Task { await session.end() }
             }
         }
-        // Safety net in case the cover disappears other than through the close button.
+        // Covers going back as well as switching tabs, where the screen stays in the stack.
         .onDisappear {
+            isConfirmed = false
             let session = session
-            Task { await session.end() }
+            let connection = connection
+            Task {
+                await session.end()
+                await connection.refresh()
+            }
         }
-    }
-
-    private func close() {
-        let session = session
-        let connection = connection
-        Task {
-            await session.end()
-            await connection.refresh()
-        }
-        dismiss()
     }
 
     // MARK: - Map
@@ -104,7 +89,22 @@ struct ManualControlView: View {
 
     @ViewBuilder
     private var controlArea: some View {
-        if !session.isActive && !session.isStarting, let errorMessage = session.errorMessage {
+        if !isConfirmed {
+            ContentUnavailableView {
+                Label(
+                    String(localized: "manualControl.start.title", defaultValue: "Start Manual Control?"),
+                    systemImage: "dpad"
+                )
+            } description: {
+                Text(String(localized: "manualControl.start.message", defaultValue: "The robot moves as soon as you use the controls. Make sure its surroundings are clear."))
+            } actions: {
+                Button(String(localized: "manualControl.start.button", defaultValue: "Start Control")) {
+                    isConfirmed = true
+                    Task { await session.start() }
+                }
+                .buttonStyle(.borderedProminent)
+            }
+        } else if !session.isActive && !session.isStarting, let errorMessage = session.errorMessage {
             ContentUnavailableView {
                 Label(
                     String(localized: "manualControl.unavailable.title", defaultValue: "Manual Control Unavailable"),
