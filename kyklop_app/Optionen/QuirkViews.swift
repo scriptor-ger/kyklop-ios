@@ -68,7 +68,7 @@ struct QuirkSection: View {
         } footer: {
             Text(String(
                 localized: "robot.options.favoriteHint",
-                defaultValue: "Touch and hold an option to add it as a favorite."
+                defaultValue: "Touch and hold an option or swipe left to add it as a favorite."
             ))
         }
     }

@@ -412,23 +412,6 @@
         }
       }
     },
-    "common.clear" : {
-      "extractionState" : "stale",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leeren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Clear"
-          }
-        }
-      }
-    },
     "common.close" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -1897,6 +1880,193 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Privacy"
+          }
+        }
+      }
+    },
+    "manualControl.backward" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rückwärts"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Backward"
+          }
+        }
+      }
+    },
+    "manualControl.forward" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorwärts"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Forward"
+          }
+        }
+      }
+    },
+    "manualControl.hint.joystick" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziehe den Joystick, um zu fahren. Lass ihn los, um anzuhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Drag the joystick to drive. Release it to stop."
+          }
+        }
+      }
+    },
+    "manualControl.hint.pad" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Halte eine Richtung gedrückt, um den Roboter zu bewegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Hold a direction to move the robot."
+          }
+        }
+      }
+    },
+    "manualControl.joystick" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Joystick"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Joystick"
+          }
+        }
+      }
+    },
+    "manualControl.section" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Control"
+          }
+        }
+      }
+    },
+    "manualControl.title" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuelle Steuerung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Manual Control"
+          }
+        }
+      }
+    },
+    "manualControl.turnLeft" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach links drehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Turn Left"
+          }
+        }
+      }
+    },
+    "manualControl.turnRight" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach rechts drehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Turn Right"
+          }
+        }
+      }
+    },
+    "manualControl.unavailable.title" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuelle Steuerung nicht verfügbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Manual Control Unavailable"
+          }
+        }
+      }
+    },
+    "manualControl.unavailableWhileBusy" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht verfügbar, während der Roboter reinigt oder fährt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Not available while the robot is cleaning or driving."
           }
         }
       }
@@ -6942,13 +7112,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halte eine Option gedrückt, um sie als Favorit zu sichern."
+            "value" : "Halte eine Option gedrückt oder wische nach links, um sie als Favorit zu sichern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Touch and hold an option to add it as a favorite."
+            "value" : "Touch and hold an option or swipe left to add it as a favorite."
           }
         }
       }
@@ -7623,13 +7793,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Halte eine Routine gedrückt, um sie zu bearbeiten."
+            "value" : "Halte eine Routine gedrückt, um sie zu bearbeiten, oder wische nach links, um sie zu löschen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Touch and hold a routine to edit it."
+            "value" : "Touch and hold a routine to edit it, or swipe left to delete it."
           }
         }
       }

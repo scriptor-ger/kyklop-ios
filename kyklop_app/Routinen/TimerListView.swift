@@ -52,7 +52,7 @@ struct TimerListView: View {
                             if !connection.timers.isEmpty {
                                 Text(String(
                                     localized: "routines.hint",
-                                    defaultValue: "Touch and hold a routine to edit it."
+                                    defaultValue: "Touch and hold a routine to edit it, or swipe left to delete it."
                                 ))
                             }
                         }

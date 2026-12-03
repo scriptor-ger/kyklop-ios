@@ -296,6 +296,7 @@ private func highestWarning(
 /// Robot details opened from the status card: dock actions, components and consumables.
 struct RobotOverviewView: View {
     @Bindable var connection: RobotConnection
+    @State private var showsManualControl = false
 
     private var hasStationComponents: Bool {
         !(connection.snapshot?.dockComponents.isEmpty ?? true)
@@ -323,6 +324,10 @@ struct RobotOverviewView: View {
         connection.snapshot?.mopAttached == true
     }
 
+    private var manualControlKind: ManualControlSession.Kind? {
+        ManualControlSession.Kind(capabilities: connection.controls.capabilities)
+    }
+
     var body: some View {
         List {
             // Without a connection there are neither dock actions nor state data. Components
@@ -333,8 +338,17 @@ struct RobotOverviewView: View {
                 }
             }
 
+            if connection.isConnected, manualControlKind != nil {
+                manualControlSection
+            }
+
             if connection.isConnected, supportsConsumables || hasStationComponents {
                 maintenanceSection
+            }
+        }
+        .fullScreenCover(isPresented: $showsManualControl) {
+            if let manualControlKind {
+                ManualControlView(connection: connection, kind: manualControlKind)
             }
         }
         .navigationTitle(connection.robotTitle)
@@ -346,6 +360,37 @@ struct RobotOverviewView: View {
         }
         .task {
             await connection.refreshConsumables()
+        }
+    }
+
+    /// Opens the control as a full-screen cover; not available while the robot is busy.
+    private var manualControlSection: some View {
+        Section {
+            Button {
+                showsManualControl = true
+            } label: {
+                OptionRow(
+                    title: String(localized: "manualControl.title", defaultValue: "Manual Control"),
+                    systemImage: "dpad"
+                ) {
+                    Image(systemName: "chevron.forward")
+                        .font(.footnote.weight(.semibold))
+                        .foregroundStyle(.tertiary)
+                        .accessibilityHidden(true)
+                }
+                .foregroundStyle(.primary)
+                .contentShape(Rectangle())
+            }
+            .disabled(connection.isRobotOperationActive)
+        } header: {
+            Text(String(localized: "manualControl.section", defaultValue: "Control"))
+        } footer: {
+            if connection.isRobotOperationActive {
+                Text(String(
+                    localized: "manualControl.unavailableWhileBusy",
+                    defaultValue: "Not available while the robot is cleaning or driving."
+                ))
+            }
         }
     }
 
@@ -538,8 +583,9 @@ struct RobotStatusCard: View {
                 if connection.isRefreshing {
                     ProgressView()
                 } else if let generalWarning {
+                    // Kept in the card's secondary style; severity is conveyed by the symbol
+                    // shape here, color is reserved for the maintenance details.
                     Image(systemName: generalWarning.systemImage)
-                        .foregroundStyle(generalWarning.color)
                         .accessibilityLabel(String(localized: "robot.attention", defaultValue: "Attention Required"))
                 }
             }
