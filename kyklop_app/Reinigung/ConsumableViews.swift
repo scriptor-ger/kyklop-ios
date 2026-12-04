@@ -342,28 +342,13 @@ struct RobotOverviewView: View {
                 }
             }
 
-            if connection.isConnected, let manualControlKind {
-                manualControlSection(kind: manualControlKind)
+            if connection.isConnected, manualControlKind != nil || currentStatistics != nil {
+                robotSection
             }
 
+            // Maintenance concerns both robot and dock, so it follows both sections.
             if connection.isConnected, supportsConsumables || hasStationComponents {
                 maintenanceSection
-            }
-
-            // Omitted while loading and if the robot provides no values.
-            if supportsCurrentStatistics, let statistics = connection.currentStatistics, !statistics.isEmpty {
-                Section {
-                    ForEach(statistics) { statistic in
-                        LabeledContent(statistic.title, value: statistic.formattedValue)
-                    }
-                } header: {
-                    Text(String(localized: "robot.currentStatistics.section", defaultValue: "Current Cleanup"))
-                } footer: {
-                    Text(String(
-                        localized: "robot.currentStatistics.footer",
-                        defaultValue: "Values of the running or most recently finished cleanup."
-                    ))
-                }
             }
         }
         .navigationTitle(connection.robotTitle)
@@ -391,30 +376,64 @@ struct RobotOverviewView: View {
         }
     }
 
-    /// Opens the control screen; not available while the robot is busy.
-    private func manualControlSection(kind: ManualControlSession.Kind) -> some View {
-        Section {
-            NavigationLink {
-                ManualControlView(connection: connection, kind: kind)
-            } label: {
-                OptionRow(
-                    title: String(localized: "manualControl.title", defaultValue: "Manual Control"),
-                    systemImage: "dpad"
-                ) {
-                    EmptyView()
-                }
+    /// Statistics of the running or last cleanup; `nil` while loading and if the robot
+    /// provides no values. The count is left out: shown without a title it would be a bare
+    /// number, and for a single cleanup it carries no information.
+    private var currentStatistics: [RobotStatistic]? {
+        guard supportsCurrentStatistics,
+              let statistics = connection.currentStatistics?.filter({ $0.type != "count" }),
+              !statistics.isEmpty else { return nil }
+        return statistics
+    }
+
+    /// Everything concerning the robot itself, as opposed to the dock above.
+    private var robotSection: some View {
+        Section(String(localized: "robot.section", defaultValue: "Robot")) {
+            if let manualControlKind {
+                manualControlRow(kind: manualControlKind)
             }
-            .disabled(connection.isRobotOperationActive)
-        } header: {
-            Text(String(localized: "manualControl.section", defaultValue: "Control"))
-        } footer: {
-            if connection.isRobotOperationActive {
-                Text(String(
-                    localized: "manualControl.unavailableWhileBusy",
-                    defaultValue: "Not available while the robot is cleaning or driving."
-                ))
+            if let currentStatistics {
+                currentStatisticsRow(currentStatistics)
             }
         }
+    }
+
+    /// Opens the control screen; not available while the robot is busy.
+    private func manualControlRow(kind: ManualControlSession.Kind) -> some View {
+        NavigationLink {
+            ManualControlView(connection: connection, kind: kind)
+        } label: {
+            OptionRow(
+                title: String(localized: "manualControl.title", defaultValue: "Manual Control"),
+                subtitle: connection.isRobotOperationActive
+                    ? String(
+                        localized: "manualControl.unavailableWhileBusy",
+                        defaultValue: "Not available while the robot is cleaning or driving."
+                    )
+                    : nil,
+                systemImage: "dpad"
+            ) {
+                EmptyView()
+            }
+        }
+        .disabled(connection.isRobotOperationActive)
+    }
+
+    /// The values are shown side by side; their units make them distinguishable, and
+    /// VoiceOver reads each value with its title.
+    private func currentStatisticsRow(_ statistics: [RobotStatistic]) -> some View {
+        let title = connection.isRobotOperationActive
+            ? String(localized: "robot.currentStatistics.running", defaultValue: "Current Cleanup")
+            : String(localized: "robot.currentStatistics.last", defaultValue: "Last Cleanup")
+        return OptionRow(title: title, systemImage: "stopwatch") {
+            Text(statistics.map(\.formattedValue).joined(separator: " · "))
+                .foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(title)
+        .accessibilityValue(
+            statistics.map { "\($0.title) \($0.formattedValue)" }.formatted(.list(type: .and))
+        )
     }
 
     private var maintenanceSection: some View {

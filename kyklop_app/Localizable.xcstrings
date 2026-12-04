@@ -1969,23 +1969,6 @@
         }
       }
     },
-    "manualControl.section" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Steuerung"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Control"
-          }
-        }
-      }
-    },
     "manualControl.start.button" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -6239,30 +6222,30 @@
         }
       }
     },
-    "robot.currentStatistics.footer" : {
+    "robot.currentStatistics.last" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Werte des laufenden oder zuletzt beendeten Durchgangs."
+            "value" : "Letzter Durchgang"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Values of the running or most recently finished cleanup."
+            "value" : "Last Cleanup"
           }
         }
       }
     },
-    "robot.currentStatistics.section" : {
+    "robot.currentStatistics.running" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aktueller Durchgang"
+            "value" : "Laufender Durchgang"
           }
         },
         "en" : {
@@ -7442,6 +7425,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Quirks"
+          }
+        }
+      }
+    },
+    "robot.section" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Roboter"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Robot"
           }
         }
       }
