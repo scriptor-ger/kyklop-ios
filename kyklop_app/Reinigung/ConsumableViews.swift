@@ -293,7 +293,8 @@ private func highestWarning(
         .flatMap { $0.warningPriority > 0 ? $0 : nil }
 }
 
-/// Robot details opened from the status card: dock actions, components and consumables.
+/// Robot details opened from the status card: current cleanup statistics, dock actions,
+/// components and consumables.
 struct RobotOverviewView: View {
     @Bindable var connection: RobotConnection
 
@@ -327,6 +328,10 @@ struct RobotOverviewView: View {
         ManualControlSession.Kind(capabilities: connection.controls.capabilities)
     }
 
+    private var supportsCurrentStatistics: Bool {
+        connection.isConnected && connection.controls.capabilities.contains("CurrentStatisticsCapability")
+    }
+
     var body: some View {
         List {
             // Without a connection there are neither dock actions nor state data. Components
@@ -344,6 +349,22 @@ struct RobotOverviewView: View {
             if connection.isConnected, supportsConsumables || hasStationComponents {
                 maintenanceSection
             }
+
+            // Omitted while loading and if the robot provides no values.
+            if supportsCurrentStatistics, let statistics = connection.currentStatistics, !statistics.isEmpty {
+                Section {
+                    ForEach(statistics) { statistic in
+                        LabeledContent(statistic.title, value: statistic.formattedValue)
+                    }
+                } header: {
+                    Text(String(localized: "robot.currentStatistics.section", defaultValue: "Current Cleanup"))
+                } footer: {
+                    Text(String(
+                        localized: "robot.currentStatistics.footer",
+                        defaultValue: "Values of the running or most recently finished cleanup."
+                    ))
+                }
+            }
         }
         .navigationTitle(connection.robotTitle)
         .accentBackButton()
@@ -351,9 +372,22 @@ struct RobotOverviewView: View {
         .refreshable {
             await connection.refresh()
             await connection.refreshConsumables()
+            if supportsCurrentStatistics {
+                await connection.refreshCurrentStatistics()
+            }
         }
         .task {
             await connection.refreshConsumables()
+        }
+        // While the robot is cleaning the values keep changing, so they are reloaded
+        // periodically; otherwise loading once is enough.
+        .task(id: [supportsCurrentStatistics, connection.isRobotOperationActive]) {
+            guard supportsCurrentStatistics else { return }
+            repeat {
+                await connection.refreshCurrentStatistics()
+                guard connection.isRobotOperationActive else { return }
+                try? await Task.sleep(for: .seconds(10))
+            } while !Task.isCancelled
         }
     }
 

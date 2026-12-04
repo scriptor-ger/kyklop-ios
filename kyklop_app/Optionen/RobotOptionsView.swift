@@ -120,8 +120,27 @@ struct RobotOptionsView: View {
         result += connection.controls.capabilities
             .filter { Self.optionCapabilities.contains($0) && Self.category(for: $0) == category }
             .map(option(for:))
-            .sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+            .sorted { Self.isOrderedBefore($0, $1) }
         return result
+    }
+
+    /// Dock options related to each other stay together, each switch followed by its
+    /// setting; all other options are sorted by title.
+    private static let dockOptionOrder = [
+        "AutoEmptyDockAutoEmptyIntervalControlCapability",
+        "AutoEmptyDockAutoEmptyDurationControlCapability",
+        "MopDockMopWashTemperatureControlCapability",
+        "MopDockMopAutoDryingControlCapability",
+        "MopDockMopDryingTimeControlCapability"
+    ]
+
+    private static func isOrderedBefore(_ lhs: RobotOption, _ rhs: RobotOption) -> Bool {
+        let lhsIndex = dockOptionOrder.firstIndex(of: lhs.id) ?? dockOptionOrder.count
+        let rhsIndex = dockOptionOrder.firstIndex(of: rhs.id) ?? dockOptionOrder.count
+        if lhsIndex != rhsIndex {
+            return lhsIndex < rhsIndex
+        }
+        return lhs.title.localizedStandardCompare(rhs.title) == .orderedAscending
     }
 
     private var readableOptionIDs: [String] {
@@ -231,7 +250,9 @@ struct RobotOptionsView: View {
              "CameraLightControlCapability":
             .perception
         case "AutoEmptyDockAutoEmptyIntervalControlCapability",
+             "AutoEmptyDockAutoEmptyDurationControlCapability",
              "MopDockMopAutoDryingControlCapability",
+             "MopDockMopDryingTimeControlCapability",
              "MopDockMopWashTemperatureControlCapability":
             .dock
         default:
@@ -243,6 +264,8 @@ struct RobotOptionsView: View {
         switch capability {
         case "AutoEmptyDockAutoEmptyIntervalControlCapability":
             String(localized: "robot.option.autoEmpty.explanation", defaultValue: "Select if and how often the dock should automatically empty the robot.")
+        case "AutoEmptyDockAutoEmptyDurationControlCapability":
+            String(localized: "robot.option.autoEmptyDuration.explanation", defaultValue: "Select how long the dock should empty the robot's dust bin.")
         case "CameraLightControlCapability":
             String(localized: "robot.option.cameraLight.explanation", defaultValue: "Illuminate dark areas to improve camera-based obstacle recognition.")
         case "CarpetModeControlCapability":
@@ -261,6 +284,8 @@ struct RobotOptionsView: View {
             String(localized: "robot.option.keyLock.explanation", defaultValue: "Prevent the robot from being operated using its physical buttons.")
         case "MopDockMopAutoDryingControlCapability":
             String(localized: "robot.option.autoDrying.explanation", defaultValue: "Automatically dry the mop pads after cleaning.")
+        case "MopDockMopDryingTimeControlCapability":
+            String(localized: "robot.option.dryingTime.explanation", defaultValue: "Select how long and how the dock should dry the mop pads.")
         case "MopDockMopWashTemperatureControlCapability":
             String(localized: "robot.option.washTemperature.explanation", defaultValue: "Select how much the dock should heat the water used to rinse the mop pads.")
         case "MopExtensionControlCapability":
@@ -289,6 +314,7 @@ struct RobotOptionsView: View {
     static func title(for capability: String) -> String {
         switch capability {
         case "AutoEmptyDockAutoEmptyIntervalControlCapability": String(localized: "robot.option.autoEmpty", defaultValue: "Automatic Emptying")
+        case "AutoEmptyDockAutoEmptyDurationControlCapability": String(localized: "robot.option.autoEmptyDuration", defaultValue: "Auto-Empty Duration")
         case "CameraLightControlCapability": String(localized: "robot.option.cameraLight", defaultValue: "Camera Light")
         case "CarpetModeControlCapability": String(localized: "robot.option.carpetMode", defaultValue: "Carpet Mode")
         case "CarpetSensorModeControlCapability": String(localized: "robot.option.carpetSensor", defaultValue: "Carpet Handling")
@@ -298,6 +324,7 @@ struct RobotOptionsView: View {
         case "FloorMaterialDirectionAwareNavigationControlCapability": String(localized: "robot.option.materialAlignedNavigation", defaultValue: "Material-aligned Navigation")
         case "KeyLockCapability": String(localized: "robot.option.keyLock", defaultValue: "Button Lock")
         case "MopDockMopAutoDryingControlCapability": String(localized: "robot.option.autoDrying", defaultValue: "Automatic Mop Drying")
+        case "MopDockMopDryingTimeControlCapability": String(localized: "robot.option.dryingTime", defaultValue: "Mop Drying Time")
         case "MopDockMopWashTemperatureControlCapability": String(localized: "robot.option.washTemperature", defaultValue: "Mop Wash Temperature")
         case "MopExtensionControlCapability": String(localized: "robot.option.mopExtension", defaultValue: "Mop Extension")
         case "MopExtensionFurnitureLegHandlingControlCapability": String(localized: "robot.option.furnitureLegs", defaultValue: "Furniture Leg Cleaning")
@@ -316,6 +343,8 @@ struct RobotOptionsView: View {
         switch capability {
         case "AutoEmptyDockAutoEmptyIntervalControlCapability":
             "arrow.up.trash"
+        case "AutoEmptyDockAutoEmptyDurationControlCapability":
+            "hourglass"
         case "CameraLightControlCapability":
             "bolt"
         case "CarpetModeControlCapability":
@@ -334,6 +363,8 @@ struct RobotOptionsView: View {
             "lock"
         case "MopDockMopAutoDryingControlCapability":
             "heat.waves"
+        case "MopDockMopDryingTimeControlCapability":
+            "timer"
         case "MopDockMopWashTemperatureControlCapability":
             "drop.degreesign"
         case "MopExtensionControlCapability":
@@ -363,6 +394,8 @@ struct RobotOptionsView: View {
         switch capability {
         case "AutoEmptyDockAutoEmptyIntervalControlCapability":
             .selection(field: "interval")
+        case "AutoEmptyDockAutoEmptyDurationControlCapability", "MopDockMopDryingTimeControlCapability":
+            .selection(field: "duration")
         case "CarpetSensorModeControlCapability":
             .selection(field: "mode")
         case "CleanRouteControlCapability":
@@ -388,12 +421,35 @@ struct RobotOptionsView: View {
         if option.id == "CarpetSensorModeControlCapability" {
             return ValetudoDisplayText.text(for: value.rawValue, category: .carpetSensorMode)
         }
+        if option.id == "MopDockMopDryingTimeControlCapability" {
+            return dryingTimeText(for: value.rawValue)
+        }
+        if option.id == "AutoEmptyDockAutoEmptyDurationControlCapability", value.rawValue == "auto" {
+            return String(localized: "robot.option.autoEmptyDuration.auto", defaultValue: "Automatic")
+        }
         return ValetudoQuirkText.option(value.rawValue)
+    }
+
+    /// Drying times such as `3h` are formatted for the current locale; `cold` and `quiet`
+    /// are drying modes rather than durations.
+    private static func dryingTimeText(for rawValue: String) -> String {
+        switch rawValue {
+        case "cold":
+            return String(localized: "robot.option.dryingTime.cold", defaultValue: "Cold Air")
+        case "quiet":
+            return String(localized: "robot.option.dryingTime.quiet", defaultValue: "Quiet")
+        default:
+            if rawValue.hasSuffix("h"), let hours = Int(rawValue.dropLast()) {
+                return Duration.seconds(hours * 3600).formatted(.units(allowed: [.hours], width: .abbreviated))
+            }
+            return ValetudoQuirkText.option(rawValue)
+        }
     }
 
     /// Capabilities the app presents as robot options.
     static let optionCapabilities: Set<String> = [
         "AutoEmptyDockAutoEmptyIntervalControlCapability",
+        "AutoEmptyDockAutoEmptyDurationControlCapability",
         "CameraLightControlCapability",
         "CarpetModeControlCapability",
         "CarpetSensorModeControlCapability",
@@ -403,6 +459,7 @@ struct RobotOptionsView: View {
         "FloorMaterialDirectionAwareNavigationControlCapability",
         "KeyLockCapability",
         "MopDockMopAutoDryingControlCapability",
+        "MopDockMopDryingTimeControlCapability",
         "MopDockMopWashTemperatureControlCapability",
         "MopExtensionControlCapability",
         "MopExtensionFurnitureLegHandlingControlCapability",

@@ -12,52 +12,36 @@ struct NotificationsView: View {
     @StoredIDSet(.dismissedEvents) private var dismissedKeys: Set<String>
     @State private var eventIDPendingDeletion: String?
     @State private var showsDeleteConfirmation = false
+    /// Pending map change whose rejection awaits confirmation.
+    @State private var mapChangeEventIDPendingRejection: String?
+    @State private var answeringMapChangeEventID: String?
 
     private var events: [RobotEvent] {
         connection.events.filter { !dismissedKeys.contains($0.id) }
+    }
+
+    /// Only unanswered map changes of robots that support handling them can be answered.
+    private func asksForMapChangeDecision(_ event: RobotEvent) -> Bool {
+        event.kind == "PendingMapChangeValetudoEvent"
+            && !event.processed
+            && connection.controls.capabilities.contains("PendingMapChangeHandlingCapability")
     }
 
     var body: some View {
         NavigationStack {
             List {
                 ForEach(events) { event in
-                    Button {
-                        readKeys.insert(event.id)
-                    } label: {
-                        HStack(alignment: .top) {
-                            Image(systemName: readKeys.contains(event.id) ? "bell" : "bell.fill")
-                                .foregroundStyle(readKeys.contains(event.id) ? Color.secondary : Color.primary)
-
-                            VStack(alignment: .leading) {
-                                Text(notificationText(for: event))
-                                    .fontWeight(readKeys.contains(event.id) ? .regular : .semibold)
-
-                                if let date = event.date {
-                                    Text(date, format: .dateTime.day().month().year().hour().minute())
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-
-                            }
+                    VStack(alignment: .leading, spacing: 12) {
+                        eventRow(event)
+                        if asksForMapChangeDecision(event) {
+                            mapChangeActions(for: event)
                         }
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityValue(
-                        readKeys.contains(event.id)
-                            ? String(localized: "notifications.read", defaultValue: "Read")
-                            : String(localized: "notifications.unread", defaultValue: "Unread")
-                    )
                     .swipeActions(allowsFullSwipe: false) {
                         Button(String(localized: "common.delete", defaultValue: "Delete"), systemImage: "trash", role: .destructive) {
                             eventIDPendingDeletion = event.id
                             showsDeleteConfirmation = true
                         }
-                    }
-                    .accessibilityAction(
-                        named: String(localized: "common.delete", defaultValue: "Delete")
-                    ) {
-                        eventIDPendingDeletion = event.id
-                        showsDeleteConfirmation = true
                     }
                 }
             }
@@ -108,10 +92,101 @@ struct NotificationsView: View {
             } message: {
                 Text(String(localized: "notifications.delete.confirmation.message", defaultValue: "The notification will be removed from this app."))
             }
+            .alert(
+                String(localized: "notifications.mapChange.reject.confirmation.title", defaultValue: "Discard New Map?"),
+                isPresented: Binding(
+                    get: { mapChangeEventIDPendingRejection != nil },
+                    set: { if !$0 { mapChangeEventIDPendingRejection = nil } }
+                )
+            ) {
+                Button(String(localized: "notifications.mapChange.reject", defaultValue: "Discard"), role: .destructive) {
+                    guard let eventID = mapChangeEventIDPendingRejection else { return }
+                    mapChangeEventIDPendingRejection = nil
+                    Task { await answerMapChange(eventID: eventID, accept: false) }
+                }
+                Button(String(localized: "common.cancel", defaultValue: "Cancel"), role: .cancel) {
+                    mapChangeEventIDPendingRejection = nil
+                }
+            } message: {
+                Text(String(
+                    localized: "notifications.mapChange.reject.confirmation.message",
+                    defaultValue: "The robot discards the new map and keeps the current one. This cannot be undone."
+                ))
+            }
+            // The tab's alert cannot appear above this sheet.
+            .commandErrorAlert(for: connection)
             .task {
                 await connection.refreshEvents()
             }
         }
+    }
+
+    /// Tapping the text marks the notification as read.
+    private func eventRow(_ event: RobotEvent) -> some View {
+        Button {
+            readKeys.insert(event.id)
+        } label: {
+            HStack(alignment: .top) {
+                Image(systemName: readKeys.contains(event.id) ? "bell" : "bell.fill")
+                    .foregroundStyle(readKeys.contains(event.id) ? Color.secondary : Color.primary)
+
+                VStack(alignment: .leading) {
+                    Text(notificationText(for: event))
+                        .fontWeight(readKeys.contains(event.id) ? .regular : .semibold)
+
+                    if let date = event.date {
+                        Text(date, format: .dateTime.day().month().year().hour().minute())
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .accessibilityValue(
+            readKeys.contains(event.id)
+                ? String(localized: "notifications.read", defaultValue: "Read")
+                : String(localized: "notifications.unread", defaultValue: "Unread")
+        )
+        .accessibilityAction(
+            named: String(localized: "common.delete", defaultValue: "Delete")
+        ) {
+            eventIDPendingDeletion = event.id
+            showsDeleteConfirmation = true
+        }
+    }
+
+    /// Accept and reject buttons; rejecting asks for confirmation first because it discards
+    /// the new map.
+    private func mapChangeActions(for event: RobotEvent) -> some View {
+        HStack(spacing: 12) {
+            Button(String(localized: "notifications.mapChange.accept", defaultValue: "Accept")) {
+                Task { await answerMapChange(eventID: event.id, accept: true) }
+            }
+            .buttonStyle(.borderedProminent)
+
+            Button(String(localized: "notifications.mapChange.reject", defaultValue: "Discard"), role: .destructive) {
+                mapChangeEventIDPendingRejection = event.id
+            }
+            .buttonStyle(.bordered)
+
+            if answeringMapChangeEventID == event.id {
+                ProgressView()
+            }
+        }
+        // Indented to the text so the buttons belong visibly to the notification.
+        .padding(.leading, 28)
+        .disabled(answeringMapChangeEventID != nil || connection.isSendingCommand)
+    }
+
+    private func answerMapChange(eventID: String, accept: Bool) async {
+        answeringMapChangeEventID = eventID
+        await connection.answerPendingMapChange(eventID: eventID, accept: accept)
+        if connection.commandErrorMessage == nil {
+            readKeys.insert(eventID)
+        }
+        answeringMapChangeEventID = nil
     }
 
     /// Localized text for the known Valetudo event classes; unknown events fall back to the
@@ -137,9 +212,15 @@ struct NotificationsView: View {
                 defaultValue: "An error occurred: \(message)"
             )
         case "PendingMapChangeValetudoEvent":
+            if event.processed {
+                return String(
+                    localized: "notifications.event.pendingMapChange.handled",
+                    defaultValue: "The pending map change has been handled."
+                )
+            }
             return String(
-                localized: "notifications.event.pendingMapChange",
-                defaultValue: "A map change is pending."
+                localized: "notifications.event.pendingMapChange.question",
+                defaultValue: "A map change is pending. Do you want to accept the new map?"
             )
         case "DustBinFullValetudoEvent":
             return String(

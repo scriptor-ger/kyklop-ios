@@ -62,7 +62,7 @@ struct RobotAboutView: View {
                 Section(String(localized: "robotInfo.statistics.section", defaultValue: "Statistics")) {
                     if let statistics = connection.totalStatistics {
                         ForEach(statistics) { statistic in
-                            LabeledContent(statisticTitle(statistic.type), value: statisticValue(statistic))
+                            LabeledContent(statistic.title, value: statistic.formattedValue)
                         }
                     } else {
                         ProgressView()
@@ -89,27 +89,6 @@ struct RobotAboutView: View {
             if hasStatistics {
                 await connection.refreshTotalStatistics()
             }
-        }
-    }
-
-    private func statisticTitle(_ type: String) -> String {
-        switch type {
-        case "count": String(localized: "robotInfo.statistics.cleanups", defaultValue: "Cleanups")
-        case "time": String(localized: "robotInfo.statistics.time", defaultValue: "Cleaning Time")
-        case "area": String(localized: "robotInfo.statistics.area", defaultValue: "Cleaned Area")
-        default: type.replacingOccurrences(of: "_", with: " ").capitalized
-        }
-    }
-
-    /// Valetudo reports time in seconds and area in square centimeters.
-    private func statisticValue(_ statistic: RobotStatistic) -> String {
-        switch statistic.type {
-        case "count": statistic.value.formatted(.number.precision(.fractionLength(0)))
-        case "time": Duration.seconds(statistic.value).formatted(.units(allowed: [.days, .hours, .minutes], width: .abbreviated, maximumUnitCount: 2))
-        case "area": Measurement(value: statistic.value / 10_000, unit: UnitArea.squareMeters).formatted(
-            .measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0)))
-        )
-        default: statistic.value.formatted()
         }
     }
 }

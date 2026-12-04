@@ -3305,19 +3305,36 @@
         }
       }
     },
-    "notifications.event.pendingMapChange" : {
+    "notifications.event.pendingMapChange.handled" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eine Kartenänderung steht aus."
+            "value" : "Die ausstehende Kartenänderung wurde bearbeitet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "A map change is pending."
+            "value" : "The pending map change has been handled."
+          }
+        }
+      }
+    },
+    "notifications.event.pendingMapChange.question" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt eine neue Karte. Möchtest du sie übernehmen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "A map change is pending. Do you want to accept the new map?"
           }
         }
       }
@@ -3386,6 +3403,74 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Could Not Load Notifications"
+          }
+        }
+      }
+    },
+    "notifications.mapChange.accept" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übernehmen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Accept"
+          }
+        }
+      }
+    },
+    "notifications.mapChange.reject" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwerfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Discard"
+          }
+        }
+      }
+    },
+    "notifications.mapChange.reject.confirmation.message" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Roboter verwirft die neue Karte und behält die bisherige. Dies kann nicht rückgängig gemacht werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The robot discards the new map and keeps the current one. This cannot be undone."
+          }
+        }
+      }
+    },
+    "notifications.mapChange.reject.confirmation.title" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Karte verwerfen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Discard New Map?"
           }
         }
       }
@@ -6154,6 +6239,40 @@
         }
       }
     },
+    "robot.currentStatistics.footer" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werte des laufenden oder zuletzt beendeten Durchgangs."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Values of the running or most recently finished cleanup."
+          }
+        }
+      }
+    },
+    "robot.currentStatistics.section" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktueller Durchgang"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Current Cleanup"
+          }
+        }
+      }
+    },
     "robot.defaultName" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -6303,6 +6422,57 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Select if and how often the dock should automatically empty the robot."
+          }
+        }
+      }
+    },
+    "robot.option.autoEmptyDuration" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entleerungsdauer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Auto-Empty Duration"
+          }
+        }
+      }
+    },
+    "robot.option.autoEmptyDuration.auto" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Automatic"
+          }
+        }
+      }
+    },
+    "robot.option.autoEmptyDuration.explanation" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle, wie lange die Station den Staubbehälter des Roboters entleeren soll."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Select how long the dock should empty the robot's dust bin."
           }
         }
       }
@@ -6575,6 +6745,74 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Start"
+          }
+        }
+      }
+    },
+    "robot.option.dryingTime" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mopptrocknungsdauer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mop Drying Time"
+          }
+        }
+      }
+    },
+    "robot.option.dryingTime.cold" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaltluft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cold Air"
+          }
+        }
+      }
+    },
+    "robot.option.dryingTime.explanation" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle, wie lange und auf welche Weise die Station die Mopps trocknen soll."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Select how long and how the dock should dry the mop pads."
+          }
+        }
+      }
+    },
+    "robot.option.dryingTime.quiet" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leise"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Quiet"
           }
         }
       }

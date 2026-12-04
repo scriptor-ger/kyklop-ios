@@ -84,9 +84,10 @@ struct SelectionOptionProperties: Decodable, Sendable {
     let supportedIntervals: [String]?
     let supportedRoutes: [String]?
     let supportedTemperatures: [String]?
+    let supportedDurations: [String]?
 
     var supportedValues: [String] {
-        supportedModes ?? supportedIntervals ?? supportedRoutes ?? supportedTemperatures ?? []
+        supportedModes ?? supportedIntervals ?? supportedRoutes ?? supportedTemperatures ?? supportedDurations ?? []
     }
 }
 
@@ -139,12 +140,38 @@ struct RobotInfo: Decodable, Sendable {
     let modelName: String
 }
 
-/// A total statistic; `type` is `count`, `time` (seconds) or `area` (square centimeters).
+/// A total or current statistic; `type` is `count`, `time` (seconds) or `area` (square centimeters).
 struct RobotStatistic: Decodable, Identifiable, Sendable {
     let type: String
     let value: Double
 
     var id: String { type }
+
+    var title: String {
+        switch type {
+        case "count": String(localized: "robotInfo.statistics.cleanups", defaultValue: "Cleanups")
+        case "time": String(localized: "robotInfo.statistics.time", defaultValue: "Cleaning Time")
+        case "area": String(localized: "robotInfo.statistics.area", defaultValue: "Cleaned Area")
+        default: type.replacingOccurrences(of: "_", with: " ").capitalized
+        }
+    }
+
+    /// Valetudo reports time in seconds and area in square centimeters.
+    var formattedValue: String {
+        switch type {
+        case "count": value.formatted(.number.precision(.fractionLength(0)))
+        case "time": Duration.seconds(value).formatted(.units(allowed: [.days, .hours, .minutes], width: .abbreviated, maximumUnitCount: 2))
+        case "area": Measurement(value: value / 10_000, unit: UnitArea.squareMeters).formatted(
+            .measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0)))
+        )
+        default: value.formatted()
+        }
+    }
+}
+
+/// Answer to an event that asks for a decision, e.g. `PendingMapChangeValetudoEvent`.
+private struct EventInteractionRequest: Encodable, Sendable {
+    let interaction: String
 }
 
 /// Response of `/api/v2/valetudo/version`.
@@ -504,6 +531,11 @@ struct ValetudoClient: Sendable {
         try await get("api/v2/robot/capabilities/TotalStatisticsCapability", configuration: configuration)
     }
 
+    /// Statistics of the running or most recently finished cleanup.
+    func fetchCurrentStatistics(configuration: RobotConfiguration) async throws -> [RobotStatistic] {
+        try await get("api/v2/robot/capabilities/CurrentStatisticsCapability", configuration: configuration)
+    }
+
     /// Valetudo returns timers as an object keyed by ID.
     func fetchTimers(configuration: RobotConfiguration) async throws -> [RobotTimer] {
         let timers: [String: RobotTimer] = try await get("api/v2/timers", configuration: configuration)
@@ -564,6 +596,16 @@ struct ValetudoClient: Sendable {
     func fetchEvents(configuration: RobotConfiguration) async throws -> [RobotEvent] {
         let collection: RobotEventCollection = try await get("api/v2/events", configuration: configuration)
         return collection.events.sorted { $0.timestamp > $1.timestamp }
+    }
+
+    /// Answers an event that asks for a decision; `interaction` is `yes` or `no`.
+    func interactWithEvent(id: String, interaction: String, configuration: RobotConfiguration) async throws {
+        try await sendJSON(
+            "api/v2/events/\(id)/interact",
+            method: "PUT",
+            body: EventInteractionRequest(interaction: interaction),
+            configuration: configuration
+        )
     }
 
     func selectPreset(_ preset: String, capability: String, configuration: RobotConfiguration) async throws {
@@ -784,6 +826,8 @@ final class RobotConnection {
     private(set) var events: [RobotEvent] = []
     /// `nil` as long as the statistics have never been loaded.
     private(set) var totalStatistics: [RobotStatistic]?
+    /// Statistics of the running or last cleanup; `nil` as long as they have never been loaded.
+    private(set) var currentStatistics: [RobotStatistic]?
     private(set) var isRefreshing = false
     private var isRefreshingDetails = false
     private(set) var isSendingCommand = false
@@ -1138,6 +1182,27 @@ final class RobotConnection {
         // On failure the previous statistics remain; without any, they count as empty so no
         // loading indicator gets stuck.
         totalStatistics = (try? await client.fetchTotalStatistics(configuration: configuration)) ?? totalStatistics ?? []
+    }
+
+    func refreshCurrentStatistics() async {
+        guard controls.capabilities.contains("CurrentStatisticsCapability") else {
+            currentStatistics = []
+            return
+        }
+        // Same error handling as the total statistics.
+        currentStatistics = (try? await client.fetchCurrentStatistics(configuration: configuration)) ?? currentStatistics ?? []
+    }
+
+    /// Accepts or rejects a pending map change via its event. Rejecting discards the new map.
+    func answerPendingMapChange(eventID: String, accept: Bool) async {
+        await sendCommand {
+            try await self.client.interactWithEvent(
+                id: eventID,
+                interaction: accept ? "yes" : "no",
+                configuration: self.configuration
+            )
+        }
+        await refreshEvents()
     }
 
     /// Automatic update check, at most once a month and only if enabled for this robot.
