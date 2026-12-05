@@ -157,14 +157,16 @@ struct RobotView: View {
                         )
                     }
                 }
-            }
-            // Without a connection, the list with Robot Info stays visible so "Remove Robot"
-            // remains reachable. The error message is an overlay over the whole area and thus
-            // appears in the same place as on the other tabs.
-            .overlay {
+
+                // Without a connection, the links above stay usable so "Remove Robot" and the
+                // legal information remain reachable. The message follows them in the same list
+                // instead of covering them.
                 if let errorMessage = connection.errorMessage {
-                    ConnectionUnavailableView(message: errorMessage) {
-                        await connection.refresh()
+                    Section {
+                        ConnectionUnavailableView(message: errorMessage) {
+                            await connection.refresh()
+                        }
+                        .listRowBackground(Color.clear)
                     }
                 }
             }

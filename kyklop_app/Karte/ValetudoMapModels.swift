@@ -13,20 +13,47 @@ struct ValetudoMap: Codable, Sendable {
     let entities: [MapEntity]
     let metaData: MapMetadata
 
-    /// Copy of the map without the segment layers of the given segment IDs.
+    /// Copy of the map in which the given rooms do not exist: their segment layers are removed,
+    /// and so are wall pixels that border only these rooms. Walls shared with a visible room or
+    /// with floor stay. Because the scene bounds are derived from the remaining pixels, hidden
+    /// rooms at the edge no longer count when the map is fitted and centered.
+    /// The result is cached for the last map, since views call this on every update.
     func hidingSegments(_ segmentIDs: Set<String>) -> ValetudoMap {
         guard !segmentIDs.isEmpty else { return self }
-        return ValetudoMap(
+        let cacheKey = HiddenSegmentsCacheKey(renderKey: MapScene.renderKey(for: self), segmentIDs: segmentIDs)
+        if let cached = Self.hiddenSegmentsCache, cached.key == cacheKey {
+            return cached.map
+        }
+        let isHidden = { (layer: MapLayer) in
+            layer.type == "segment" && layer.metaData.segmentId.map(segmentIDs.contains) == true
+        }
+        let hiddenLayers = layers.filter(isHidden)
+        guard !hiddenLayers.isEmpty else { return self }
+        let remainingLayers = layers.filter { !isHidden($0) }
+        let walls = HiddenRoomWalls(hiddenLayers: hiddenLayers, visibleLayers: remainingLayers.filter { $0.type != "wall" })
+        let result = ValetudoMap(
             size: size,
             pixelSize: pixelSize,
-            layers: layers.filter { layer in
-                guard layer.type == "segment", let segmentID = layer.metaData.segmentId else { return true }
-                return !segmentIDs.contains(segmentID)
-            },
+            layers: remainingLayers.map { $0.type == "wall" ? walls.removingHiddenRoomWalls(from: $0) : $0 },
             entities: entities,
-            metaData: metaData
+            // The nonce identifies the scene; without this suffix, changing the hidden rooms
+            // would keep showing the previously built scene.
+            metaData: MapMetadata(
+                nonce: metaData.nonce.map { "\($0)-hidden-\(segmentIDs.sorted().joined(separator: ","))" },
+                mapId: metaData.mapId,
+                version: metaData.version
+            )
         )
+        Self.hiddenSegmentsCache = (cacheKey, result)
+        return result
     }
+
+    private struct HiddenSegmentsCacheKey: Equatable {
+        let renderKey: String
+        let segmentIDs: Set<String>
+    }
+
+    private static var hiddenSegmentsCache: (key: HiddenSegmentsCacheKey, map: ValetudoMap)?
 
     private enum CodingKeys: String, CodingKey { case size, pixelSize, layers, entities, metaData }
 
@@ -57,6 +84,122 @@ struct MapMetadata: Codable, Sendable {
     static let empty = MapMetadata(nonce: nil, mapId: nil, version: nil)
 }
 
+/// Finds the wall pixels that border only hidden rooms. A wall pixel counts as bordering an
+/// area if that area lies within `reach` pixels; this also covers walls that are several pixels
+/// thick or separated from the floor by a small gap. Only the surroundings of the hidden rooms
+/// are examined, since walls farther away cannot border them.
+private struct HiddenRoomWalls {
+    static let reach = 3
+
+    private let originX: Int
+    private let originY: Int
+    private let width: Int
+    private let height: Int
+    /// Pixels within `reach` of a hidden room, or `nil` if there is nothing to remove.
+    private let nearHidden: [Bool]?
+    private let nearVisible: [Bool]
+
+    init(hiddenLayers: [MapLayer], visibleLayers: [MapLayer]) {
+        var minX = Int.max, minY = Int.max, maxX = Int.min, maxY = Int.min
+        for layer in hiddenLayers {
+            MapScene.forEachRun(in: layer.compressedPixels) { startX, y, runLength in
+                minX = min(minX, startX)
+                maxX = max(maxX, startX + runLength - 1)
+                minY = min(minY, y)
+                maxY = max(maxY, y)
+            }
+        }
+        // Walls within reach of a hidden room are candidates; visible areas within reach of a
+        // candidate decide whether it stays, hence twice the reach.
+        let margin = 2 * Self.reach
+        originX = minX == Int.max ? 0 : minX - margin
+        originY = minY == Int.max ? 0 : minY - margin
+        width = minX == Int.max ? 0 : maxX - minX + 1 + 2 * margin
+        height = minY == Int.max ? 0 : maxY - minY + 1 + 2 * margin
+        guard width > 0, height > 0, width * height <= 16_000_000 else {
+            nearHidden = nil
+            nearVisible = []
+            return
+        }
+
+        var hidden = [Bool](repeating: false, count: width * height)
+        var visible = [Bool](repeating: false, count: width * height)
+        for layer in hiddenLayers {
+            Self.mark(layer, in: &hidden, originX: originX, originY: originY, width: width, height: height)
+        }
+        for layer in visibleLayers {
+            Self.mark(layer, in: &visible, originX: originX, originY: originY, width: width, height: height)
+        }
+        nearHidden = Self.dilated(hidden, width: width, height: height, radius: Self.reach)
+        nearVisible = Self.dilated(visible, width: width, height: height, radius: Self.reach)
+    }
+
+    /// The wall layer without the pixels that border only hidden rooms.
+    func removingHiddenRoomWalls(from layer: MapLayer) -> MapLayer {
+        guard let nearHidden else { return layer }
+        var pixels: [Int] = []
+        pixels.reserveCapacity(layer.compressedPixels.count)
+        MapScene.forEachRun(in: layer.compressedPixels) { startX, y, runLength in
+            var runStart: Int?
+            for x in startX..<(startX + runLength) {
+                let localX = x - originX, localY = y - originY
+                let isInside = localX >= 0 && localX < width && localY >= 0 && localY < height
+                let index = localY * width + localX
+                let removes = isInside && nearHidden[index] && !nearVisible[index]
+                if removes {
+                    if let start = runStart {
+                        pixels += [start, y, x - start]
+                        runStart = nil
+                    }
+                } else if runStart == nil {
+                    runStart = x
+                }
+            }
+            if let start = runStart {
+                pixels += [start, y, startX + runLength - start]
+            }
+        }
+        return MapLayer(type: layer.type, compressedPixels: pixels, metaData: layer.metaData)
+    }
+
+    private static func mark(_ layer: MapLayer, in mask: inout [Bool], originX: Int, originY: Int, width: Int, height: Int) {
+        MapScene.forEachRun(in: layer.compressedPixels) { startX, y, runLength in
+            let localY = y - originY
+            guard localY >= 0, localY < height else { return }
+            let from = max(startX - originX, 0)
+            let to = min(startX + runLength - originX, width)
+            guard from < to else { return }
+            for localX in from..<to {
+                mask[localY * width + localX] = true
+            }
+        }
+    }
+
+    /// Grows the marked pixels by `radius` in every direction (a square neighborhood):
+    /// first along the rows, then along the columns, with a sliding count per pass.
+    private static func dilated(_ mask: [Bool], width: Int, height: Int, radius: Int) -> [Bool] {
+        func pass(_ source: [Bool], lines: Int, length: Int, index: (Int, Int) -> Int) -> [Bool] {
+            var result = [Bool](repeating: false, count: source.count)
+            for line in 0..<lines {
+                var count = 0
+                for position in 0..<min(radius, length) where source[index(line, position)] {
+                    count += 1
+                }
+                for position in 0..<length {
+                    let entering = position + radius
+                    if entering < length, source[index(line, entering)] { count += 1 }
+                    let leaving = position - radius - 1
+                    if leaving >= 0, source[index(line, leaving)] { count -= 1 }
+                    result[index(line, position)] = count > 0
+                }
+            }
+            return result
+        }
+        let rows = pass(mask, lines: height, length: width) { row, column in row * width + column }
+        return pass(rows, lines: width, length: height) { column, row in row * width + column }
+    }
+}
+
 /// A pixel layer such as floor, wall or segment.
 struct MapLayer: Codable, Identifiable, Sendable {
     let type: String
@@ -67,6 +210,12 @@ struct MapLayer: Codable, Identifiable, Sendable {
     var id: String { "\(type)-\(metaData.segmentId ?? "")-\(compressedPixels.hashValue)" }
 
     private enum CodingKeys: String, CodingKey { case type, compressedPixels, metaData }
+
+    init(type: String, compressedPixels: [Int], metaData: MapLayerMetadata) {
+        self.type = type
+        self.compressedPixels = compressedPixels
+        self.metaData = metaData
+    }
 
     init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
