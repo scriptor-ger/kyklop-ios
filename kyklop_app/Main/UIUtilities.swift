@@ -674,30 +674,6 @@ func presetDisplayText(_ value: String, systemImage: String) -> String {
     return ValetudoDisplayText.text(for: value, category: category)
 }
 
-/// Title for a Valetudo dock status.
-func stationStatusTitle(_ status: String) -> String {
-    switch status.lowercased() {
-    case "cleaning": String(localized: "dock.status.cleaning", defaultValue: "Washing Mop")
-    case "drying": String(localized: "dock.status.drying", defaultValue: "Drying Mop")
-    case "emptying": String(localized: "home.status.emptying", defaultValue: "Emptying Dustbin")
-    case "pause": String(localized: "dock.status.paused", defaultValue: "Dock Operation Paused")
-    case "error": String(localized: "dock.status.error", defaultValue: "Dock Error")
-    case "idle": String(localized: "dock.status.idle", defaultValue: "Ready")
-    default: ValetudoDisplayText.text(for: status, category: .dockStatus)
-    }
-}
-
-/// Symbol for a Valetudo dock status.
-func stationStatusImage(_ status: String) -> String {
-    switch status.lowercased() {
-    case "cleaning": "drop.fill"
-    case "drying": "heat.waves"
-    case "emptying": "arrow.up.trash.fill"
-    case "pause": "pause.circle.fill"
-    case "error": "exclamationmark.triangle.fill"
-    default: "house.fill"
-    }
-}
 /// Remaining consumable time as hours, or days and hours above 24 hours. Valetudo reports
 /// the value in the given unit; unknown units are treated as hours.
 func consumableDurationText(value: Double, unit: String) -> String {

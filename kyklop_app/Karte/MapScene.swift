@@ -178,7 +178,7 @@ struct MapScene {
 
     /// Yields the valid runs from `compressedPixels` as (x, y, length).
     /// Implausible values from a faulty or manipulated robot are skipped.
-    private static func forEachRun(in pixels: [Int], _ body: (Int, Int, Int) -> Void) {
+    static func forEachRun(in pixels: [Int], _ body: (Int, Int, Int) -> Void) {
         let range = -maxPixelValue...maxPixelValue
         var index = 0
         while index + 2 < pixels.count {

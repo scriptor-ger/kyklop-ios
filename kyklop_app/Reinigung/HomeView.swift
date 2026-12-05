@@ -82,12 +82,6 @@ struct HomeView: View {
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
             }
-
-            if showsContextualStationStatus {
-                Section(String(localized: "dock.title", defaultValue: "Dock")) {
-                    contextualStationRow
-                }
-            }
         }
         .refreshable {
             await connection.refresh()
@@ -269,49 +263,6 @@ struct HomeView: View {
         .controlSize(.large)
         .accessibilityLabel(title)
         .disabled(connection.isSendingCommand)
-    }
-
-    private var dockStatus: String {
-        connection.snapshot?.dockStatus?.lowercased() ?? "idle"
-    }
-
-    /// Dock status is shown only while the dock is busy and the robot is not cleaning.
-    private var showsContextualStationStatus: Bool {
-        !canPause && ["cleaning", "drying", "emptying", "pause", "error"].contains(dockStatus)
-    }
-
-    @ViewBuilder
-    private var contextualStationRow: some View {
-        let capabilities = connection.controls.capabilities
-        HStack {
-            Label(stationStatusTitle(dockStatus), systemImage: stationStatusImage(dockStatus))
-            Spacer()
-            if dockStatus == "cleaning", capabilities.contains("MopDockCleanManualTriggerCapability") {
-                CompactActionButton(
-                    systemImage: "stop.fill",
-                    accessibilityLabel: String(localized: "cleaning.stop", defaultValue: "Stop"),
-                    isDisabled: connection.isSendingCommand
-                ) {
-                    await connection.perform(
-                        action: "stop",
-                        capability: "MopDockCleanManualTriggerCapability"
-                    )
-                    return connection.commandErrorMessage == nil
-                }
-            } else if dockStatus == "drying", capabilities.contains("MopDockDryManualTriggerCapability") {
-                CompactActionButton(
-                    systemImage: "stop.fill",
-                    accessibilityLabel: String(localized: "cleaning.stop", defaultValue: "Stop"),
-                    isDisabled: connection.isSendingCommand
-                ) {
-                    await connection.perform(
-                        action: "stop",
-                        capability: "MopDockDryManualTriggerCapability"
-                    )
-                    return connection.commandErrorMessage == nil
-                }
-            }
-        }
     }
 
 }
