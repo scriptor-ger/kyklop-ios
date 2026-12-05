@@ -403,12 +403,13 @@ extension Error {
         ].contains(urlError.code)
     }
 
-    /// Error text for display; connection failures get a home network hint.
+    /// Error text for display. For connection failures the app cannot tell whether the device
+    /// is outside the home network or the robot itself is unreachable, so the hint names both.
     var valetudoDisplayDescription: String {
         if isValetudoConnectionFailure {
             return String(
                 localized: "error.connection.homeNetwork",
-                defaultValue: "A connection to your home network could not be established."
+                defaultValue: "The robot can't be reached. Make sure you're connected to your home network and the robot is turned on."
             )
         }
 

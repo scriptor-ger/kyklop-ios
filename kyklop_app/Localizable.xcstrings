@@ -1251,13 +1251,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es konnte keine Verbindung zum Heimnetzwerk hergestellt werden."
+            "value" : "Der Roboter ist nicht erreichbar. Prüfe, ob du mit deinem Heimnetzwerk verbunden und der Roboter eingeschaltet ist."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "A connection to your home network could not be established."
+            "value" : "The robot can't be reached. Make sure you're connected to your home network and the robot is turned on."
           }
         }
       }

@@ -163,7 +163,7 @@ struct RobotView: View {
                 // instead of covering them.
                 if let errorMessage = connection.errorMessage {
                     Section {
-                        ConnectionUnavailableView(message: errorMessage) {
+                        ConnectionUnavailableView(message: errorMessage, style: .section) {
                             await connection.refresh()
                         }
                         .listRowBackground(Color.clear)

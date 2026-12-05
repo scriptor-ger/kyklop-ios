@@ -283,6 +283,9 @@ func quirkImage(_ quirk: RobotQuirk) -> String {
 struct ConnectionUnavailableView: View {
     enum Style {
         case fullScreen
+        /// Centered like `fullScreen`, but without its large padding, as a section in a list
+        /// below other content.
+        case section
         case inline
     }
 
@@ -314,6 +317,30 @@ struct ConnectionUnavailableView: View {
             }
             // Intentionally aligned to the top instead of centered so the hint sits right below the title.
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        case .section:
+            // ContentUnavailableView brings padding meant for a whole screen that cannot be
+            // reduced; this builds the same content with the system's fonts and colors.
+            VStack(spacing: 8) {
+                Image(systemName: "wifi.slash")
+                    .font(.largeTitle)
+                    .foregroundStyle(.secondary)
+                    .padding(.bottom, 4)
+                    .accessibilityHidden(true)
+                Text(title)
+                    .font(.title3.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text(message)
+                    .foregroundStyle(.secondary)
+                if let retry {
+                    Button(retryTitle) {
+                        Task { await retry() }
+                    }
+                    .padding(.top, 4)
+                }
+            }
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 8)
         case .inline:
             VStack(alignment: .leading, spacing: 4) {
                 Label(title, systemImage: "wifi.slash")
