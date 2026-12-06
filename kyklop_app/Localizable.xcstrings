@@ -1007,40 +1007,6 @@
         }
       }
     },
-    "dock.status.cleaning" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mopp wird gewaschen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Washing Mop"
-          }
-        }
-      }
-    },
-    "dock.status.drying" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mopp wird getrocknet"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Drying Mop"
-          }
-        }
-      }
-    },
     "dock.status.error" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -1054,23 +1020,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Dock Error"
-          }
-        }
-      }
-    },
-    "dock.status.idle" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bereit"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Ready"
           }
         }
       }
