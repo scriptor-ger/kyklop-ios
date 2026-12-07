@@ -1,0 +1,76 @@
+# Publishes a GitHub release of this repository to mark a larger update. No file is attached; the app is
+# distributed through the App Store.
+# Started manually: GitHub → kyklop-ios → Actions → "Publish Release" → Run workflow.
+# Reads MARKETING_VERSION and CURRENT_PROJECT_VERSION from the Xcode project, creates the tag
+# v<MARKETING_VERSION> on the current commit and the release with the notes passed in when starting; the
+# workflow appends the closing line with version and build. An existing release is never changed.
+
+name: Publish Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: "Release notes: bullet points for users, one per line (separate lines with \\n in the input field)"
+        required: true
+        type: string
+
+# Write access is needed to create the tag and the release; the built-in token is limited to this repository.
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Pinned to a fixed commit so a moved version tag cannot run foreign code with write access.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          project=kyklop.xcodeproj/project.pbxproj
+          # Every build configuration must carry the same version; otherwise the release would be ambiguous.
+          names=$(sed -nE 's/^[[:space:]]*MARKETING_VERSION = ([^;]+);/\1/p' "$project" | sort -u)
+          builds=$(sed -nE 's/^[[:space:]]*CURRENT_PROJECT_VERSION = ([^;]+);/\1/p' "$project" | sort -u)
+          if [ "$(echo "$names" | grep -c .)" != "1" ] || [ "$(echo "$builds" | grep -c .)" != "1" ]; then
+            echo "::error::MARKETING_VERSION or CURRENT_PROJECT_VERSION differs between build configurations."
+            exit 1
+          fi
+          tag="v$names"
+          if gh release view "$tag" > /dev/null 2>&1 || git rev-parse -q --verify "refs/tags/$tag" > /dev/null; then
+            echo "::error::Version $names is already released or tagged. Increase MARKETING_VERSION for a new release."
+            exit 1
+          fi
+          echo "name=$names" >> "$GITHUB_OUTPUT"
+          echo "build=$builds" >> "$GITHUB_OUTPUT"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NAME: ${{ steps.version.outputs.name }}
+          BUILD: ${{ steps.version.outputs.build }}
+          NOTES: ${{ inputs.notes }}
+        run: |
+          # Real line breaks (API) and "\n" from the input field on the website are treated the same.
+          notes=$(printf '%s' "$NOTES" | sed 's/\\n/\n/g')
+          body="$notes"$'\n\n'"Version $NAME (build $BUILD)."
+          gh release create "v$NAME" \
+            --target "$(git rev-parse HEAD)" \
+            --title "Kyklop $NAME" \
+            --notes "$body"
