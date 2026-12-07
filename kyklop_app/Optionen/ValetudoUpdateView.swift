@@ -13,11 +13,11 @@ struct ValetudoUpdateView: View {
         List {
             Section {
                 LabeledContent(
-                    String(localized: "updater.currentVersion", defaultValue: "Current Version"),
+                    String(localized: "updater.currentVersion", defaultValue: "Currently Installed"),
                     value: connection.valetudoVersion ?? "–"
                 )
                 LabeledContent(
-                    String(localized: "updater.nextVersion", defaultValue: "Next Update Step"),
+                    String(localized: "updater.nextVersion", defaultValue: "New"),
                     value: connection.nextValetudoVersion ?? "–"
                 )
             } header: {

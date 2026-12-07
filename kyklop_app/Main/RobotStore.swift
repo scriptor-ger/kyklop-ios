@@ -39,6 +39,7 @@ enum RobotDefaultsKey: String, CaseIterable {
     case nextValetudoVersion = "nextValetudoVersion"
     case nextValetudoChangelog = "nextValetudoChangelog"
     case lastUpdateCheck = "lastValetudoUpdateCheck"
+    case failedUpdateCheck = "failedValetudoUpdateCheck"
     case automaticUpdateCheck = "automaticValetudoUpdateCheck"
     case updateRestartPending = "valetudoUpdateRestartPending"
     case updateStartingVersion = "valetudoUpdateStartingVersion"

@@ -1206,7 +1206,8 @@ final class RobotConnection {
         await refreshEvents()
     }
 
-    /// Automatic update check, at most once a month and only if enabled for this robot.
+    /// Automatic update check, at most every seven days (after a failure once a day) and only if
+    /// enabled for this robot.
     func checkForValetudoUpdateIfNeeded() async {
         guard isAutomaticUpdateCheckEnabled else { return }
         // Valetudo only checks while the robot is docked; otherwise the attempt follows on a
@@ -1214,11 +1215,22 @@ final class RobotConnection {
         guard isDocked else { return }
         let defaults = UserDefaults.standard
         if let lastCheck = defaults.object(forKey: RobotDefaultsKey.lastUpdateCheck.key(for: robotID)) as? Date,
-           let nextCheck = Calendar.current.date(byAdding: .month, value: 1, to: lastCheck),
+           let nextCheck = Calendar.current.date(byAdding: .day, value: 7, to: lastCheck),
            nextCheck > Date() {
             return
         }
+        // A failed attempt is only repeated after a day, so that e.g. a disabled updater is not
+        // asked again on every refresh.
+        let failedCheckKey = RobotDefaultsKey.failedUpdateCheck.key(for: robotID)
+        if let failedCheck = defaults.object(forKey: failedCheckKey) as? Date,
+           let nextAttempt = Calendar.current.date(byAdding: .day, value: 1, to: failedCheck),
+           nextAttempt > Date() {
+            return
+        }
         await checkForValetudoUpdate()
+        if updaterErrorMessage != nil {
+            defaults.set(Date(), forKey: failedCheckKey)
+        }
         // The automatic check runs in the background; its error should not appear later as an
         // alert in the update view.
         updaterErrorMessage = nil
@@ -1244,6 +1256,7 @@ final class RobotConnection {
             defaults.set(nextValetudoVersion, forKey: RobotDefaultsKey.nextValetudoVersion.key(for: robotID))
             defaults.set(nextValetudoChangelog, forKey: RobotDefaultsKey.nextValetudoChangelog.key(for: robotID))
             defaults.set(Date(), forKey: RobotDefaultsKey.lastUpdateCheck.key(for: robotID))
+            defaults.removeObject(forKey: RobotDefaultsKey.failedUpdateCheck.key(for: robotID))
         } catch {
             updaterErrorMessage = error.valetudoDisplayDescription
         }

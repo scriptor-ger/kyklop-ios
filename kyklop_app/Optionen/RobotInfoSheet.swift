@@ -53,7 +53,7 @@ struct RobotAboutView: View {
             } footer: {
                 Text(String(
                     localized: "robotInfo.automaticUpdateCheck.footer",
-                    defaultValue: "If the app checks for updates automatically, your robot asks Valetudo's GitHub server once a month whether updates are available."
+                    defaultValue: "If the app checks for updates automatically, your robot asks Valetudo's GitHub server whether updates are available, at the earliest seven days after the last update check. After a software update, the app checks for an update again right away."
                 ))
             }
 
