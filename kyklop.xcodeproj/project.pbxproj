@@ -288,7 +288,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 0.91;
+				MARKETING_VERSION = 0.92;
 				PRODUCT_NAME = kyklop_app;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -332,7 +332,7 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
-				MARKETING_VERSION = 0.91;
+				MARKETING_VERSION = 0.92;
 				PRODUCT_NAME = kyklop_app;
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
