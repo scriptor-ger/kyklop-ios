@@ -752,6 +752,23 @@
         }
       }
     },
+    "consumables.description.section" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschreibung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Description"
+          }
+        }
+      }
+    },
     "consumables.detail.title" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -9746,6 +9763,23 @@
         }
       }
     },
+    "valetudo.consumable.detergent.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reinigungsmittel, das dem Wischwasser typischerweise automatisch beigemischt wird. Der Behälter befindet sich je nach Modell meist in der Station oder im Wassertank des Roboters."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Cleaning solution that is typically added to the mopping water automatically. Depending on the model, its container is usually in the dock or in the robot's water tank."
+          }
+        }
+      }
+    },
     "valetudo.consumable.filter" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -9759,6 +9793,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Filter"
+          }
+        }
+      }
+    },
+    "valetudo.consumable.filter.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sitzt typischerweise im Staubbehälter des Roboters, meist an dessen Öffnung oder unter dem Deckel. Er verhindert, dass feiner Staub mit der Abluft wieder ausgeblasen wird, und sollte in der Regel regelmäßig ausgeklopft und trocken gehalten werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Typically sits in the robot's dustbin, usually at its opening or under its lid. It keeps fine dust from being blown out with the exhaust air and should generally be tapped clean regularly and kept dry."
           }
         }
       }
@@ -9797,6 +9848,23 @@
         }
       }
     },
+    "valetudo.consumable.mainBrush.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Regel die große, rotierende Walzenbürste auf der Unterseite des Roboters, typischerweise zwischen den Rädern. Sie löst Schmutz und befördert ihn in den Staubbehälter. Aufgewickelte Haare sollten regelmäßig entfernt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Usually the large rotating roller brush on the underside of the robot, typically between the wheels. It loosens dirt and carries it into the dustbin. Hair wrapped around it should be removed regularly."
+          }
+        }
+      }
+    },
     "valetudo.consumable.mainFilter" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -9827,6 +9895,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Mop"
+          }
+        }
+      }
+    },
+    "valetudo.consumable.mop.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je nach Modell Wischpads oder rotierende Wischmopps, typischerweise hinten auf der Unterseite des Roboters. Sie wischen den Boden und nutzen sich mit der Zeit ab."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Depending on the model, mop pads or rotating mop discs, typically at the rear of the robot's underside. They wipe the floor while mopping and wear out over time."
           }
         }
       }
@@ -9882,6 +9967,23 @@
         }
       }
     },
+    "valetudo.consumable.sensorCleaning.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Regel kein Teil zum Austauschen, sondern eine Erinnerung, die Sensoren des Roboters mit einem weichen, trockenen Tuch abzuwischen. Dazu gehören typischerweise die Absturzsensoren auf der Unterseite, die Hindernissensoren vorne und die Ladekontakte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Usually not a part to replace, but a reminder to wipe the robot's sensors with a soft, dry cloth. These typically include the cliff sensors on the underside, the obstacle sensors at the front and the charging contacts."
+          }
+        }
+      }
+    },
     "valetudo.consumable.sideBrush" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -9895,6 +9997,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Side Brush"
+          }
+        }
+      }
+    },
+    "valetudo.consumable.sideBrush.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meist eine kleine, rotierende Bürste am vorderen Rand der Unterseite des Roboters; manche Modelle haben je eine pro Seite. Sie kehrt Schmutz aus Ecken und entlang von Wänden zur Hauptbürste."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Usually a small rotating brush at the front edge of the robot's underside; some models have one on each side. It sweeps dirt out of corners and along walls toward the main brush."
           }
         }
       }
@@ -9913,6 +10032,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "valetudo.consumable.wheelCleaning.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Erinnerung, das kleine Rad zu reinigen, das sich meist vorne auf der Unterseite des Roboters befindet und an dem sich gern Haare und Schmutz sammeln."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "A reminder to clean the small caster wheel, usually at the front of the robot's underside, where hair and dirt tend to collect."
           }
         }
       }

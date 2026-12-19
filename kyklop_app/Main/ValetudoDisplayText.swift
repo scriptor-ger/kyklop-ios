@@ -94,6 +94,53 @@ enum ValetudoDisplayText {
         )
     }
 
+    /// General explanation of a consumable and where it is typically found on the robot or
+    /// dock; `nil` for types without a description.
+    static func consumableDescription(type: String, subtype: String?) -> String? {
+        let normalizedType = normalized(type)
+        let normalizedSubtype = subtype.map { normalized($0) }
+
+        switch (normalizedType, normalizedSubtype) {
+        case ("brush", "main"):
+            return String(
+                localized: "valetudo.consumable.mainBrush.description",
+                defaultValue: "Usually the large rotating roller brush on the underside of the robot, typically between the wheels. It loosens dirt and carries it into the dustbin. Hair wrapped around it should be removed regularly."
+            )
+        case ("brush", _):
+            return String(
+                localized: "valetudo.consumable.sideBrush.description",
+                defaultValue: "Usually a small rotating brush at the front edge of the robot's underside; some models have one on each side. It sweeps dirt out of corners and along walls toward the main brush."
+            )
+        case ("filter", _):
+            return String(
+                localized: "valetudo.consumable.filter.description",
+                defaultValue: "Typically sits in the robot's dustbin, usually at its opening or under its lid. It keeps fine dust from being blown out with the exhaust air and should generally be tapped clean regularly and kept dry."
+            )
+        case ("mop", _):
+            return String(
+                localized: "valetudo.consumable.mop.description",
+                defaultValue: "Depending on the model, mop pads or rotating mop discs, typically at the rear of the robot's underside. They wipe the floor while mopping and wear out over time."
+            )
+        case ("cleaning", "sensor"):
+            return String(
+                localized: "valetudo.consumable.sensorCleaning.description",
+                defaultValue: "Usually not a part to replace, but a reminder to wipe the robot's sensors with a soft, dry cloth. These typically include the cliff sensors on the underside, the obstacle sensors at the front and the charging contacts."
+            )
+        case ("cleaning", "wheel"):
+            return String(
+                localized: "valetudo.consumable.wheelCleaning.description",
+                defaultValue: "A reminder to clean the small caster wheel, usually at the front of the robot's underside, where hair and dirt tend to collect."
+            )
+        case ("detergent", _):
+            return String(
+                localized: "valetudo.consumable.detergent.description",
+                defaultValue: "Cleaning solution that is typically added to the mopping water automatically. Depending on the model, its container is usually in the dock or in the robot's water tank."
+            )
+        default:
+            return nil
+        }
+    }
+
     private static func robotStatus(_ value: String) -> String {
         switch value {
         case "error": String(localized: "valetudo.robotStatus.error", defaultValue: "Error")

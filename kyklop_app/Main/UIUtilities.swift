@@ -675,6 +675,10 @@ struct OptionRunButton: View {
 func consumableTitle(_ item: RobotConsumable) -> String {
     ValetudoDisplayText.consumableTitle(type: item.type, subtype: item.subType)
 }
+/// What a consumable is and where it is typically located; `nil` if no description exists.
+func consumableDescription(_ item: RobotConsumable) -> String? {
+    ValetudoDisplayText.consumableDescription(type: item.type, subtype: item.subType)
+}
 /// Symbol for a consumable, guessed from its type and subtype.
 func consumableImage(_ consumable: RobotConsumable) -> String {
     let value = "\(consumable.type) \(consumable.subType ?? "")".lowercased()

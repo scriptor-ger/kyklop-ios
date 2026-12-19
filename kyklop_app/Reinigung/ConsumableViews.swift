@@ -98,6 +98,12 @@ struct ConsumableDetailView: View {
                 .padding(.vertical)
             }
 
+            if let description = consumableDescription(consumable) {
+                Section(String(localized: "consumables.description.section", defaultValue: "Description")) {
+                    Text(description)
+                }
+            }
+
             Section(String(localized: "consumables.details.section", defaultValue: "Details")) {
                 LabeledContent(
                     String(localized: "consumables.remaining", defaultValue: "Remaining"),
