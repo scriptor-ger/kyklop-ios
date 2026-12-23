@@ -57,6 +57,10 @@ enum ValetudoQuirkText {
             String(localized: "quirk.15f0a896-c563-4560-b897-a586bd33a312.title", defaultValue: "Obstacle Retry Clean Later")
         case "a8fcf6a3-80ed-4149-89ef-d81936b8e080":
             String(localized: "quirk.a8fcf6a3-80ed-4149-89ef-d81936b8e080.title", defaultValue: "Hurdle Crossing Mode")
+        case "3cdbd667-0729-4b18-8aa0-74dfc613e1c3":
+            String(localized: "quirk.3cdbd667-0729-4b18-8aa0-74dfc613e1c3.title", defaultValue: "Automatic Lidar Tower Retraction")
+        case "be8d6b24-65e0-42ce-8ee4-3739c407c988":
+            String(localized: "quirk.be8d6b24-65e0-42ce-8ee4-3739c407c988.title", defaultValue: "Status LED")
         case "017c40b7-dc24-48e8-a6e0-19d66528fa6d":
             String(localized: "quirk.017c40b7-dc24-48e8-a6e0-19d66528fa6d.title", defaultValue: "Fan Speed Turbo")
         case "b4ca6500-a461-49cb-966a-4726a33ad3df":
@@ -153,6 +157,10 @@ enum ValetudoQuirkText {
             String(localized: "quirk.15f0a896-c563-4560-b897-a586bd33a312.description", defaultValue: "When enabled, the robot will skip cleaning around temporary obstacles such as humans or pets and come back to those areas later, assuming that the obstacle will then be gone.")
         case "a8fcf6a3-80ed-4149-89ef-d81936b8e080":
             String(localized: "quirk.a8fcf6a3-80ed-4149-89ef-d81936b8e080.description", defaultValue: "Select if the robot should cross hurdles, thresholds and similar either with both wheels at the same time, or one after the other.")
+        case "3cdbd667-0729-4b18-8aa0-74dfc613e1c3":
+            String(localized: "quirk.3cdbd667-0729-4b18-8aa0-74dfc613e1c3.description", defaultValue: "Decide if and how the robot should retract its Lidar tower to fit below low furniture. \"aggressive\" leaves little safety margin, which leads to better coverage but also occasional top scratches on the robot.")
+        case "be8d6b24-65e0-42ce-8ee4-3739c407c988":
+            String(localized: "quirk.be8d6b24-65e0-42ce-8ee4-3739c407c988.description", defaultValue: "Setting this to \"off\" will turn off the status indicator LED. Only applies during cleanups for some reason.")
         case "017c40b7-dc24-48e8-a6e0-19d66528fa6d":
             String(localized: "quirk.017c40b7-dc24-48e8-a6e0-19d66528fa6d.description", defaultValue: "When enabled, the next cleanup will be done with even higher suction power. Disables itself afterwards.")
         case "b4ca6500-a461-49cb-966a-4726a33ad3df":
@@ -210,12 +218,16 @@ enum ValetudoQuirkText {
             0.9.formatted(.percent.precision(.fractionLength(0)))
         case "95%":
             0.95.formatted(.percent.precision(.fractionLength(0)))
+        case "aggressive":
+            String(localized: "quirk.option.aggressive", defaultValue: "Aggressive")
         case "automatic":
             String(localized: "quirk.option.automatic", defaultValue: "Automatic")
         case "boiling":
             String(localized: "quirk.option.boiling", defaultValue: "Boiling")
         case "cold":
             String(localized: "quirk.option.cold", defaultValue: "Cold")
+        case "conservative":
+            String(localized: "quirk.option.conservative", defaultValue: "Conservative")
         case "deep":
             String(localized: "quirk.option.deep", defaultValue: "Deep")
         case "dry":

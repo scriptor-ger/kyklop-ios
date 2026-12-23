@@ -4614,6 +4614,40 @@
         }
       }
     },
+    "quirk.3cdbd667-0729-4b18-8aa0-74dfc613e1c3.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legt fest, ob und wie der Roboter seinen Lidar-Turm einfährt, um unter niedrige Möbel zu passen. „aggressiv“ lässt wenig Sicherheitsabstand: Das verbessert die Abdeckung, kann aber gelegentlich zu Kratzern oben am Roboter führen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Decide if and how the robot should retract its Lidar tower to fit below low furniture. \"aggressive\" leaves little safety margin, which leads to better coverage but also occasional top scratches on the robot."
+          }
+        }
+      }
+    },
+    "quirk.3cdbd667-0729-4b18-8aa0-74dfc613e1c3.title" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisches Einfahren des Lidar-Turms"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Automatic Lidar Tower Retraction"
+          }
+        }
+      }
+    },
     "quirk.977c5972-1f12-4ef1-9622-ce71fd085193.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -4988,6 +5022,40 @@
         }
       }
     },
+    "quirk.be8d6b24-65e0-42ce-8ee4-3739c407c988.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei der Einstellung „aus“ wird die Statusanzeige-LED ausgeschaltet. Das gilt aus unbekannten Gründen nur während einer Reinigung."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Setting this to \"off\" will turn off the status indicator LED. Only applies during cleanups for some reason."
+          }
+        }
+      }
+    },
+    "quirk.be8d6b24-65e0-42ce-8ee4-3739c407c988.title" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status-LED"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Status LED"
+          }
+        }
+      }
+    },
     "quirk.c0ccbdfe-c942-41ac-a770-ad1efdc98f8b.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -5294,6 +5362,23 @@
         }
       }
     },
+    "quirk.option.aggressive" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggressiv"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Aggressive"
+          }
+        }
+      }
+    },
     "quirk.option.automatic" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -5341,6 +5426,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Cold"
+          }
+        }
+      }
+    },
+    "quirk.option.conservative" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorsichtig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Conservative"
           }
         }
       }
@@ -9933,6 +10035,23 @@
         }
       }
     },
+    "valetudo.consumable.secondaryBrush" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zweitbürste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Secondary Brush"
+          }
+        }
+      }
+    },
     "valetudo.consumable.sensor" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -10100,6 +10219,23 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "right"
+          }
+        }
+      }
+    },
+    "valetudo.consumableSubtype.secondary" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "sekundär"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "secondary"
           }
         }
       }

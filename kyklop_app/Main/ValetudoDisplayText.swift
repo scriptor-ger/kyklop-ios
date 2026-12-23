@@ -69,6 +69,8 @@ enum ValetudoDisplayText {
             return String(localized: "valetudo.consumable.mainBrush", defaultValue: "Main Brush")
         case ("brush", "side"):
             return String(localized: "valetudo.consumable.sideBrush", defaultValue: "Side Brush")
+        case ("brush", "secondary"):
+            return String(localized: "valetudo.consumable.secondaryBrush", defaultValue: "Secondary Brush")
         case ("brush", "side_left"), ("brush", "left"):
             return String(localized: "valetudo.consumable.leftBrush", defaultValue: "Left Brush")
         case ("brush", "side_right"), ("brush", "right"):
@@ -106,6 +108,9 @@ enum ValetudoDisplayText {
                 localized: "valetudo.consumable.mainBrush.description",
                 defaultValue: "Usually the large rotating roller brush on the underside of the robot, typically between the wheels. It loosens dirt and carries it into the dustbin. Hair wrapped around it should be removed regularly."
             )
+        case ("brush", "secondary"):
+            // Model-specific part (e.g. the roller mop fluffer of MOVA robots); no generic description fits.
+            return nil
         case ("brush", _):
             return String(
                 localized: "valetudo.consumable.sideBrush.description",
@@ -244,6 +249,7 @@ enum ValetudoDisplayText {
         switch value {
         case "main": String(localized: "valetudo.consumableSubtype.main", defaultValue: "main")
         case "side": String(localized: "valetudo.consumableSubtype.side", defaultValue: "side")
+        case "secondary": String(localized: "valetudo.consumableSubtype.secondary", defaultValue: "secondary")
         case "side_left": String(localized: "valetudo.consumableSubtype.left", defaultValue: "left")
         case "side_right": String(localized: "valetudo.consumableSubtype.right", defaultValue: "right")
         default: fallback(value)
