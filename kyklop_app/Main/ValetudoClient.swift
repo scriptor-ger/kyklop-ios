@@ -649,7 +649,7 @@ struct ValetudoClient: Sendable {
     }
 
     func cleanZone(_ zone: CleaningZone, iterations: Int, configuration: RobotConfiguration) async throws {
-        let body = ZoneCleaningCommand(action: "start_zones_action", zones: [zone], iterations: iterations)
+        let body = ZoneCleaningCommand(action: "clean", zones: [zone], iterations: iterations)
         try await sendJSON("api/v2/robot/capabilities/ZoneCleaningCapability", method: "PUT", body: body, configuration: configuration)
     }
 
