@@ -96,6 +96,20 @@ enum ValetudoDisplayText {
         )
     }
 
+    /// Note for parts that manufacturers schedule for replacement; `nil` for cleaning
+    /// reminders and refills.
+    static func consumableReplacementNote(type: String) -> String? {
+        switch normalized(type) {
+        case "brush", "filter", "mop":
+            String(
+                localized: "valetudo.consumable.replacementNote",
+                defaultValue: "Manufacturers recommend replacing many parts at fixed intervals. Depending on its condition, cleaning the part thoroughly may be enough."
+            )
+        default:
+            nil
+        }
+    }
+
     /// General explanation of a consumable and where it is typically found on the robot or
     /// dock; `nil` for types without a description.
     static func consumableDescription(type: String, subtype: String?) -> String? {

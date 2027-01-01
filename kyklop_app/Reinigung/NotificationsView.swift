@@ -200,7 +200,7 @@ struct NotificationsView: View {
             )
             return String(
                 localized: "notifications.event.consumableDepleted",
-                defaultValue: "The consumable \(consumable) is depleted."
+                defaultValue: "Maintenance due: \(consumable). Reset the counter afterwards."
             )
         case "ErrorStateValetudoEvent":
             let message = event.message ?? String(
