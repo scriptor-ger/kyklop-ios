@@ -679,6 +679,11 @@ func consumableTitle(_ item: RobotConsumable) -> String {
 func consumableDescription(_ item: RobotConsumable) -> String? {
     ValetudoDisplayText.consumableDescription(type: item.type, subtype: item.subType)
 }
+
+/// Hint that cleaning may be enough instead of replacing; `nil` for cleaning reminders and refills.
+func consumableReplacementNote(_ item: RobotConsumable) -> String? {
+    ValetudoDisplayText.consumableReplacementNote(type: item.type)
+}
 /// Symbol for a consumable, guessed from its type and subtype.
 func consumableImage(_ consumable: RobotConsumable) -> String {
     let value = "\(consumable.type) \(consumable.subType ?? "")".lowercased()

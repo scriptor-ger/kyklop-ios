@@ -98,9 +98,17 @@ struct ConsumableDetailView: View {
                 .padding(.vertical)
             }
 
-            if let description = consumableDescription(consumable) {
+            let description = consumableDescription(consumable)
+            let replacementNote = consumableReplacementNote(consumable)
+            if description != nil || replacementNote != nil {
                 Section(String(localized: "consumables.description.section", defaultValue: "Description")) {
-                    Text(description)
+                    if let description {
+                        Text(description)
+                    }
+                    if let replacementNote {
+                        Text(replacementNote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
             }
 
