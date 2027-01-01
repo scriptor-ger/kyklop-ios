@@ -103,7 +103,7 @@ enum ValetudoDisplayText {
         case "brush", "filter", "mop":
             String(
                 localized: "valetudo.consumable.replacementNote",
-                defaultValue: "Manufacturers recommend replacing many parts at fixed intervals. Depending on its condition, cleaning the part thoroughly may be enough."
+                defaultValue: "Manufacturers recommend replacing many parts at fixed intervals. Depending on their condition, a thorough cleaning may be enough."
             )
         default:
             nil
