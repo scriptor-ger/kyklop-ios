@@ -3866,6 +3866,40 @@
         }
       }
     },
+    "quirk.3cdbd667-0729-4b18-8aa0-74dfc613e1c3.description" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Legt fest, ob und wie der Roboter seinen Lidar-Turm einfährt, um unter niedrige Möbel zu passen. „aggressiv“ lässt wenig Sicherheitsabstand: Das verbessert die Abdeckung, kann aber gelegentlich zu Kratzern oben am Roboter führen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Decide if and how the robot should retract its Lidar tower to fit below low furniture. \"aggressive\" leaves little safety margin, which leads to better coverage but also occasional top scratches on the robot."
+          }
+        }
+      }
+    },
+    "quirk.3cdbd667-0729-4b18-8aa0-74dfc613e1c3.title" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisches Einfahren des Lidar-Turms"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Automatic Lidar Tower Retraction"
+          }
+        }
+      }
+    },
     "quirk.3d6cd658-c72a-48d9-ba54-38cf2d26e2f6.description" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
@@ -4610,40 +4644,6 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "Hair Cutting Turbo"
-          }
-        }
-      }
-    },
-    "quirk.3cdbd667-0729-4b18-8aa0-74dfc613e1c3.description" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Legt fest, ob und wie der Roboter seinen Lidar-Turm einfährt, um unter niedrige Möbel zu passen. „aggressiv“ lässt wenig Sicherheitsabstand: Das verbessert die Abdeckung, kann aber gelegentlich zu Kratzern oben am Roboter führen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Decide if and how the robot should retract its Lidar tower to fit below low furniture. \"aggressive\" leaves little safety margin, which leads to better coverage but also occasional top scratches on the robot."
-          }
-        }
-      }
-    },
-    "quirk.3cdbd667-0729-4b18-8aa0-74dfc613e1c3.title" : {
-      "extractionState" : "extracted_with_value",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Automatisches Einfahren des Lidar-Turms"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Automatic Lidar Tower Retraction"
           }
         }
       }
@@ -10024,7 +10024,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hersteller empfehlen, viele Teile in festen Abständen zu ersetzen. Je nach Zustand reicht es womöglich, das Teil gründlich zu reinigen."
+            "value" : "Hersteller empfehlen, viele Teile in festen Abständen zu ersetzen. Je nach Zustand reicht womöglich eine gründliche Reinigung."
           }
         },
         "en" : {
