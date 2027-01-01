@@ -98,17 +98,13 @@ struct ConsumableDetailView: View {
                 .padding(.vertical)
             }
 
-            let description = consumableDescription(consumable)
-            let replacementNote = consumableReplacementNote(consumable)
-            if description != nil || replacementNote != nil {
+            // Description and replacement note as paragraphs of one row, without a separator.
+            let descriptionText = [consumableDescription(consumable), consumableReplacementNote(consumable)]
+                .compactMap { $0 }
+                .joined(separator: "\n\n")
+            if !descriptionText.isEmpty {
                 Section(String(localized: "consumables.description.section", defaultValue: "Description")) {
-                    if let description {
-                        Text(description)
-                    }
-                    if let replacementNote {
-                        Text(replacementNote)
-                            .foregroundStyle(.secondary)
-                    }
+                    Text(descriptionText)
                 }
             }
 
