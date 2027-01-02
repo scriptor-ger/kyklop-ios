@@ -47,18 +47,34 @@ struct ManualControlView: View {
             // Inactive is skipped: it also occurs briefly, e.g. for Control Center.
             if phase == .background {
                 isConfirmed = false
-                Task { await session.end() }
+                endSession()
             }
         }
         // Covers going back as well as switching tabs, where the screen stays in the stack.
         .onDisappear {
             isConfirmed = false
-            let session = session
-            let connection = connection
-            Task {
-                await session.end()
-                await connection.refresh()
-            }
+            endSession()
+        }
+    }
+
+    /// Ends manual control. The background task keeps the app running until the robot has
+    /// received the stop; otherwise iOS could suspend the app first.
+    private func endSession() {
+        let session = session
+        let connection = connection
+        var backgroundTask = UIBackgroundTaskIdentifier.invalid
+        func endBackgroundTask() {
+            guard backgroundTask != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(backgroundTask)
+            backgroundTask = .invalid
+        }
+        backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "End manual control") {
+            endBackgroundTask()
+        }
+        Task {
+            await session.end()
+            await connection.refresh()
+            endBackgroundTask()
         }
     }
 

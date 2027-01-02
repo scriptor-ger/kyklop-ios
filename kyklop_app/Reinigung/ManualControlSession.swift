@@ -173,10 +173,15 @@ final class ManualControlSession {
     private var vector = ManualMovementVector.zero
     /// Whether the screen wants manual control; closing during `start()` disables it again.
     private var wantsActive = false
+    /// Whether the robot may have manual control enabled. Also true after a failed enable
+    /// request, as the robot can have received it without the answer arriving.
+    private var mayBeEnabled = false
+    private var startup: Task<Void, Never>?
     private var repeater: Task<Void, Never>?
     private var lastRequest: Task<Void, Never>?
 
     private static let repeatInterval: Duration = .milliseconds(250)
+    private static let disableAttempts = 3
 
     init(kind: Kind, configuration: RobotConfiguration) {
         self.kind = kind
@@ -188,20 +193,31 @@ final class ManualControlSession {
         guard !isActive, !isStarting else { return }
         isStarting = true
         errorMessage = nil
-        defer { isStarting = false }
+        let task = Task { await enable() }
+        startup = task
+        await task.value
+    }
+
+    private func enable() async {
+        // A disable request from leaving the screen before must not overtake the enable request.
+        await lastRequest?.value
+        errorMessage = nil
         do {
             if kind == .steps {
                 let properties = try await client.manualControlProperties(configuration: configuration)
                 supportedCommands = Set(properties.supportedMovementCommands.compactMap(ManualMovementCommand.init(rawValue:)))
             }
-            try await client.setManualControl(enabled: true, capability: kind.capability, configuration: configuration)
             if wantsActive {
-                isActive = true
-            } else {
-                await disable()
+                mayBeEnabled = true
+                try await client.setManualControl(enabled: true, capability: kind.capability, configuration: configuration)
+                isActive = wantsActive
             }
         } catch {
             errorMessage = error.valetudoDisplayDescription
+        }
+        isStarting = false
+        if !wantsActive {
+            await disable()
         }
     }
 
@@ -226,7 +242,12 @@ final class ManualControlSession {
     func end() async {
         wantsActive = false
         vector = .zero
-        guard isActive else { return }
+        if isStarting {
+            // `enable()` disables manual control again once its request has finished.
+            await startup?.value
+            return
+        }
+        guard mayBeEnabled else { return }
         isActive = false
         stopRepeating()
         await disable()
@@ -243,10 +264,22 @@ final class ManualControlSession {
         }
     }
 
+    /// Retries on failure, as the robot would otherwise stay in manual control.
     private func disable() async {
+        guard mayBeEnabled else { return }
+        mayBeEnabled = false
         let capability = kind.capability
+        let attempts = Self.disableAttempts
         await enqueue { client, configuration in
-            try await client.setManualControl(enabled: false, capability: capability, configuration: configuration)
+            for attempt in 1...attempts {
+                do {
+                    try await client.setManualControl(enabled: false, capability: capability, configuration: configuration)
+                    return
+                } catch {
+                    if attempt == attempts { throw error }
+                    try await Task.sleep(for: .seconds(1))
+                }
+            }
         }.value
     }
 
